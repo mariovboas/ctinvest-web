@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprenda Forex | 3 Aulas Gratuitas com CT Invest e Luigi</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: #0f172a;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+
+  <!--
+    CONFIGURAÇÃO DO FUNIL APRENDA FOREX
+    Troque youtubeAula1Id / urls abaixo sem mexer no restante da página.
+    TODO: plugar validação/liberação da Aula 2 no Luigi e os vídeos definitivos das Aulas 1, 2 e 3.
+  -->
+  <script>
+    window.APRENDA_FOREX_CONFIG = {
+      // TODO: substituir pelo ID definitivo do YouTube da Aula 1
+      youtubeAula1Id: 'VIDEO_ID_AULA_1',
+      // TODO: IDs futuros das Aulas 2 e 3 (quando existirem no Luigi / YouTube)
+      youtubeAula2Id: null,
+      youtubeAula3Id: null,
+      tickmillUrl: 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F',
+      whatsappNumber: '5531985310062',
+      whatsappMessage: 'Já abri minha conta na tickmill, o que devo fazer?',
+      luigiLoginUrl: 'https://app.ctinvest.com.br/login'
+    };
+  </script>
+
+  <!-- Meta Pixel Code (mario_cnpi) -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '825253675478509');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { content_name: 'aprenda_forex' });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var waLinks = document.querySelectorAll('a[href*="wa.me"]');
+    waLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead', {
+            content_name: 'aprenda_forex',
+            currency: 'BRL',
+            value: 1.00
+          });
+        }
+      });
+    });
+  });
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=825253675478509&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body class="bg-black text-slate-100 antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- CABEÇALHO LIMPO E DIRETO -->
+  <header class="border-b border-slate-900 bg-black/90 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="./" class="flex items-center gap-2 group">
+        <div class="flex items-center">
+          <span class="text-xl sm:text-2xl font-black tracking-tight text-white">Aprenda</span>
+          <span class="text-xl sm:text-2xl font-black tracking-tight text-sky-400 ml-1.5 flex items-center gap-1">
+            Forex
+            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a id="headerTickmillLogo"
+           href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="flex items-center shrink-0"
+           aria-label="Tickmill">
+          <img
+            src="../assets/tickmill.png"
+            alt="Tickmill"
+            class="h-8 sm:h-9 w-auto object-contain brightness-95 hover:brightness-110 transition"
+          >
+        </a>
+        <a id="headerTickmillCta"
+           href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all">
+          Abrir conta Tickmill
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DOBRA 1: HERO -->
+  <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 overflow-hidden border-b border-slate-900 bg-gradient-to-b from-slate-950 via-black to-black">
+    <div class="max-w-3xl mx-auto space-y-6 text-left sm:text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-sky-400 text-xs font-semibold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        3 Aulas Gratuitas • Forex • Luigi
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+        Aprenda Forex, mesmo que você seja um completo iniciante, <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-500">em três aulas.</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl sm:mx-auto">
+        Em três aulas, você vai aprender os fundamentos do Forex, gestão de risco e um operacional para começar imediatamente, tudo na prática, sem enrolação.
+      </p>
+
+      <div class="pt-2 flex flex-col sm:flex-row gap-3 sm:justify-center">
+        <a href="#aula-1"
+           class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base tracking-wide uppercase transition-all shadow-xl shadow-emerald-500/20">
+          Assistir Aula 1 agora
+        </a>
+        <a id="heroTickmillCta"
+           href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm sm:text-base tracking-wide uppercase transition-all">
+          Abrir conta na Tickmill
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOBRA 2: AULA 1 + PLAYER -->
+  <section id="aula-1" class="py-16 sm:py-20 px-4 sm:px-6 border-b border-slate-900 bg-black">
+    <div class="max-w-4xl mx-auto space-y-8">
+      <div class="text-center space-y-3">
+        <span class="text-xs font-mono uppercase text-sky-400 tracking-widest font-semibold">Aula 1</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Assista a Aula 1 agora</h2>
+        <p class="text-sm text-slate-400 max-w-2xl mx-auto">
+          Player abaixo. Quando terminar, abra sua conta na Tickmill e avance para a Aula 2 no Luigi.
+        </p>
+      </div>
+
+      <div class="video-frame border border-slate-800 shadow-2xl shadow-black/40">
+        <!-- TODO: trocar APRENDA_FOREX_CONFIG.youtubeAula1Id pelo ID definitivo da Aula 1 -->
+        <iframe
+          id="aula1YoutubeFrame"
+          title="Aula 1: Aprenda Forex"
+          src="https://www.youtube.com/embed/VIDEO_ID_AULA_1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a id="aula1TickmillCta"
+           href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center justify-center w-full px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm tracking-wide uppercase transition-all shadow-xl shadow-emerald-500/20">
+          Abrir conta na Tickmill
+        </a>
+        <a id="aula1WhatsappCta"
+           href="https://wa.me/5531985310062?text=J%C3%A1%20abri%20minha%20conta%20na%20tickmill%2C%20o%20que%20devo%20fazer%3F"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center justify-center w-full px-6 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm tracking-wide uppercase transition-all">
+          Já abri a conta: falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOBRA 4: CTA FINAL AULA 1 → AULA 2 -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 border-b border-slate-900 bg-slate-950/60">
+    <div class="max-w-3xl mx-auto space-y-6 text-center">
+      <div class="space-y-2">
+        <span class="text-xs font-mono uppercase text-sky-400 tracking-widest font-semibold">Próximo Passo</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Libere a Aula 2 após abrir sua conta na Tickmill</h2>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-2xl bg-black border border-slate-800 text-left space-y-4">
+        <p class="text-sm text-slate-300 leading-relaxed">
+          A Aula 2 traz a parte prática do operacional, por isso exige que você já tenha sua conta aberta na Tickmill. Assim que concluir o cadastro na corretora, a liberação da Aula 2 acontece após a confirmação do seu cadastro.
+        </p>
+        <!--
+          TODO: plugar aqui a validação/liberação da Aula 2 no Luigi
+               (ex.: checagem de conta Tickmill / status do funil / entitlement).
+          TODO: substituir os placeholders de vídeo das Aulas 1, 2 e 3 pelos IDs definitivos
+               em window.APRENDA_FOREX_CONFIG.
+        -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <a id="finalTickmillCta"
+             href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center justify-center w-full px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm tracking-wide uppercase transition-all">
+            Abrir conta na Tickmill
+          </a>
+          <a id="finalWhatsappCta"
+             href="https://wa.me/5531985310062?text=J%C3%A1%20abri%20minha%20conta%20na%20tickmill%2C%20o%20que%20devo%20fazer%3F"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Já abri a conta no WhatsApp"
+             class="inline-flex items-center justify-center gap-2.5 w-full px-6 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm tracking-wide uppercase transition-all">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Já abri a conta
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="py-12 px-4 sm:px-6 bg-black text-slate-400 text-xs space-y-6 border-t border-slate-900">
+    <div class="max-w-4xl mx-auto space-y-4 text-center leading-relaxed">
+      <div class="space-y-1">
+        <p class="font-bold text-slate-300 tracking-wide">CT INVEST • APRENDA FOREX</p>
+        <p>Belo Horizonte - MG • Atendimento Direto: (31) 98531-0062</p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-950 border border-slate-900 text-[11px] text-slate-400 space-y-2 text-justify sm:text-center">
+        <p class="font-semibold text-slate-300">AVISO DE RISCO INSTITUCIONAL E DISCLAIMER REGULATÓRIO:</p>
+        <p>
+          Operações em Forex e demais mercados de renda variável envolvem alto risco de perda patrimonial, inclusive perda total do capital.
+          Rentabilidade passada não representa nem assegura resultados futuros. Este conteúdo tem natureza educacional e tecnológica e não constitui recomendação personalizada de investimento. Certifique-se de compreender os riscos e a adequação ao seu perfil antes de operar.
+        </p>
+      </div>
+
+      <p class="text-[10px] text-slate-400">
+        © 2026 CT Invest. Todos os direitos reservados.
+      </p>
+      <p class="text-[10px] text-slate-500">
+        <a href="../privacidade/" class="hover:text-sky-400 transition-colors">Política de Privacidade e Termos de Uso</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cfg = window.APRENDA_FOREX_CONFIG || {};
+      var tickmillUrl = cfg.tickmillUrl || 'https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F';
+      var waNumber = cfg.whatsappNumber || '5531985310062';
+      var waMessage = cfg.whatsappMessage || 'Já abri minha conta na tickmill, o que devo fazer?';
+      var waUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(waMessage);
+      var videoId = cfg.youtubeAula1Id || 'VIDEO_ID_AULA_1';
+
+      [
+        'headerTickmillLogo',
+        'headerTickmillCta',
+        'heroTickmillCta',
+        'aula1TickmillCta',
+        'finalTickmillCta'
+      ].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('href', tickmillUrl);
+      });
+
+      ['aula1WhatsappCta', 'finalWhatsappCta'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.setAttribute('href', waUrl);
+      });
+
+      var frame = document.getElementById('aula1YoutubeFrame');
+      if (frame) {
+        frame.setAttribute('src', 'https://www.youtube.com/embed/' + encodeURIComponent(videoId));
+      }
+    })();
+  </script>
+</body>
+</html>
