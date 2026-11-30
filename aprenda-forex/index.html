@@ -2,24 +2,179 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Aprenda Forex | 3 Aulas Gratuitas com CT Invest e Luigi</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #000;
+      color: #f1f5f9;
+    }
+    img, svg, video, iframe, canvas {
+      max-width: 100%;
+    }
+    .page-shell {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      max-width: 100%;
+      background: rgba(0,0,0,0.95);
+      border-bottom: 1px solid #0f172a;
+      /* sem backdrop-filter: evita overflow horizontal no mobile/WebKit */
+    }
+    .site-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 12px 16px;
+      min-width: 0;
+    }
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.125rem;
+      line-height: 1.2;
+    }
+    .site-brand .brand-forex {
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tickmill-logo-link {
+      flex: 0 0 auto;
+      display: block;
+      width: 84px;
+      line-height: 0;
+    }
+    .tickmill-logo-link img {
+      display: block;
+      width: 84px;
+      height: auto;
+    }
+    .header-tickmill-cta { display: none; }
+    .section {
+      width: 100%;
+      max-width: 100%;
+      padding: 40px 16px;
+      overflow-x: hidden;
+    }
+    .section-inner {
+      width: 100%;
+      max-width: 48rem;
+      margin: 0 auto;
+      min-width: 0;
+    }
+    .section-inner-wide {
+      max-width: 56rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero-title {
+      margin: 20px 0 0;
+      font-size: clamp(1.5rem, 7vw, 3rem);
+      line-height: 1.2;
+      font-weight: 900;
+      color: #fff;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .hero-title .accent { color: #38bdf8; }
+    .hero-sub {
+      margin: 16px 0 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .cta-stack {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: center;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .btn-primary {
+      background: #10b981;
+      color: #020617;
+    }
+    .btn-secondary {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #334155;
+    }
     .video-frame {
       position: relative;
       width: 100%;
+      max-width: 100%;
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
       border-radius: 1rem;
       background: #0f172a;
+      border: 1px solid #1e293b;
     }
     .video-frame iframe {
       position: absolute;
@@ -27,6 +182,37 @@
       width: 100%;
       height: 100%;
       border: 0;
+    }
+    @media (min-width: 640px) {
+      .site-header-inner { padding: 16px 24px; gap: 16px; }
+      .site-brand { font-size: 1.5rem; }
+      .tickmill-logo-link, .tickmill-logo-link img { width: 120px; }
+      .header-tickmill-cta {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 16px;
+        border-radius: 8px;
+        background: #10b981;
+        color: #020617;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .section { padding: 64px 24px; }
+      .cta-stack {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .cta-stack .btn { width: auto; min-width: 220px; }
+      .hero-desktop-center { text-align: center !important; }
+      .hero-title .accent {
+        color: transparent;
+        background-image: linear-gradient(to right, #38bdf8, #3b82f6);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
     }
   </style>
 
@@ -82,41 +268,36 @@
   /></noscript>
   <!-- End Meta Pixel Code -->
 </head>
-<body class="bg-black text-slate-100 antialiased selection:bg-emerald-600 selection:text-white">
+<body>
+<div class="page-shell">
 
   <!-- CABEÇALHO LIMPO E DIRETO -->
-  <header class="border-b border-slate-900 bg-black/90 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-      <a href="./" class="flex items-center gap-2 group">
-        <div class="flex items-center">
-          <span class="text-xl sm:text-2xl font-black tracking-tight text-white">Aprenda</span>
-          <span class="text-xl sm:text-2xl font-black tracking-tight text-sky-400 ml-1.5 flex items-center gap-1">
-            Forex
-            <svg class="w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/>
-            </svg>
-          </span>
-        </div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="./" class="site-brand">
+        <span>Aprenda</span>
+        <span class="brand-forex">
+          Forex
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/>
+          </svg>
+        </span>
       </a>
 
-      <div class="flex items-center gap-3 sm:gap-5">
+      <div style="display:flex;align-items:center;gap:8px;flex:0 0 auto;">
         <a id="headerTickmillLogo"
            href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
            target="_blank"
            rel="noopener noreferrer"
-           class="flex items-center shrink-0"
+           class="tickmill-logo-link"
            aria-label="Tickmill">
-          <img
-            src="../assets/tickmill.png"
-            alt="Tickmill"
-            class="h-8 sm:h-9 w-auto object-contain brightness-95 hover:brightness-110 transition"
-          >
+          <img src="../assets/tickmill.png" alt="Tickmill" width="84" height="24">
         </a>
         <a id="headerTickmillCta"
            href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
            target="_blank"
            rel="noopener noreferrer"
-           class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all">
+           class="header-tickmill-cta">
           Abrir conta Tickmill
         </a>
       </div>
@@ -124,31 +305,28 @@
   </header>
 
   <!-- DOBRA 1: HERO -->
-  <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 overflow-hidden border-b border-slate-900 bg-gradient-to-b from-slate-950 via-black to-black">
-    <div class="max-w-3xl mx-auto space-y-6 text-left sm:text-center">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-sky-400 text-xs font-semibold uppercase tracking-wider">
-        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-        3 Aulas Gratuitas • Forex • Luigi
+  <section class="section" style="border-bottom:1px solid #0f172a;background:linear-gradient(to bottom,#020617,#000);">
+    <div class="section-inner hero-desktop-center" style="text-align:left;">
+      <div class="hero-badge">
+        <span style="width:8px;height:8px;border-radius:999px;background:#38bdf8;flex:0 0 auto;"></span>
+        <span>3 Aulas Gratuitas • Forex • Luigi</span>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
-        Aprenda Forex, mesmo que você seja um completo iniciante, <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-500">em três aulas.</span>
+      <h1 class="hero-title">
+        Aprenda Forex, mesmo que você seja um completo iniciante, <span class="accent">em três aulas.</span>
       </h1>
 
-      <p class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl sm:mx-auto">
+      <p class="hero-sub">
         Em três aulas, você vai aprender os fundamentos do Forex, gestão de risco e um operacional para começar imediatamente, tudo na prática, sem enrolação.
       </p>
 
-      <div class="pt-2 flex flex-col sm:flex-row gap-3 sm:justify-center">
-        <a href="#aula-1"
-           class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base tracking-wide uppercase transition-all shadow-xl shadow-emerald-500/20">
-          Assistir Aula 1 agora
-        </a>
+      <div class="cta-stack">
+        <a href="#aula-1" class="btn btn-primary">Assistir Aula 1 agora</a>
         <a id="heroTickmillCta"
            href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
            target="_blank"
            rel="noopener noreferrer"
-           class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm sm:text-base tracking-wide uppercase transition-all">
+           class="btn btn-secondary">
           Abrir conta na Tickmill
         </a>
       </div>
@@ -156,17 +334,17 @@
   </section>
 
   <!-- DOBRA 2: AULA 1 + PLAYER -->
-  <section id="aula-1" class="py-16 sm:py-20 px-4 sm:px-6 border-b border-slate-900 bg-black">
-    <div class="max-w-4xl mx-auto space-y-8">
-      <div class="text-center space-y-3">
-        <span class="text-xs font-mono uppercase text-sky-400 tracking-widest font-semibold">Aula 1</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Assista a Aula 1 agora</h2>
-        <p class="text-sm text-slate-400 max-w-2xl mx-auto">
+  <section id="aula-1" class="section" style="border-bottom:1px solid #0f172a;background:#000;">
+    <div class="section-inner section-inner-wide" style="text-align:center;">
+      <div style="margin-bottom:24px;">
+        <span style="display:block;font-size:12px;font-family:ui-monospace,monospace;color:#38bdf8;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;">Aula 1</span>
+        <h2 style="margin:8px 0 0;font-size:clamp(1.4rem,5vw,2.25rem);font-weight:800;color:#fff;overflow-wrap:anywhere;">Assista a Aula 1 agora</h2>
+        <p style="margin:12px auto 0;max-width:36rem;font-size:14px;color:#94a3b8;line-height:1.6;overflow-wrap:anywhere;">
           Player abaixo. Quando terminar, abra sua conta na Tickmill e avance para a Aula 2 no Luigi.
         </p>
       </div>
 
-      <div class="video-frame border border-slate-800 shadow-2xl shadow-black/40">
+      <div class="video-frame">
         <iframe
           id="aula1YoutubeFrame"
           title="Aula 1: Aprenda Forex"
@@ -178,19 +356,19 @@
         ></iframe>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="cta-stack" style="margin-top:24px;">
         <a id="aula1TickmillCta"
            href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
            target="_blank"
            rel="noopener noreferrer"
-           class="inline-flex items-center justify-center w-full px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm tracking-wide uppercase transition-all shadow-xl shadow-emerald-500/20">
+           class="btn btn-primary">
           Abrir conta na Tickmill
         </a>
         <a id="aula1WhatsappCta"
            href="https://wa.me/5531985310062?text=J%C3%A1%20abri%20minha%20conta%20na%20tickmill%2C%20o%20que%20devo%20fazer%3F"
            target="_blank"
            rel="noopener noreferrer"
-           class="inline-flex items-center justify-center w-full px-6 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm tracking-wide uppercase transition-all">
+           class="btn btn-secondary">
           Já abri a conta: falar no WhatsApp
         </a>
       </div>
@@ -198,15 +376,15 @@
   </section>
 
   <!-- DOBRA 4: CTA FINAL AULA 1 → AULA 2 -->
-  <section class="py-16 sm:py-20 px-4 sm:px-6 border-b border-slate-900 bg-slate-950/60">
-    <div class="max-w-3xl mx-auto space-y-6 text-center">
-      <div class="space-y-2">
-        <span class="text-xs font-mono uppercase text-sky-400 tracking-widest font-semibold">Próximo Passo</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Libere a Aula 2 após abrir sua conta na Tickmill</h2>
+  <section class="section" style="border-bottom:1px solid #0f172a;background:#020617;">
+    <div class="section-inner" style="text-align:center;">
+      <div style="margin-bottom:20px;">
+        <span style="display:block;font-size:12px;font-family:ui-monospace,monospace;color:#38bdf8;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;">Próximo Passo</span>
+        <h2 style="margin:8px 0 0;font-size:clamp(1.35rem,5vw,1.875rem);font-weight:800;color:#fff;overflow-wrap:anywhere;">Libere a Aula 2 após abrir sua conta na Tickmill</h2>
       </div>
 
-      <div class="p-6 sm:p-8 rounded-2xl bg-black border border-slate-800 text-left space-y-4">
-        <p class="text-sm text-slate-300 leading-relaxed">
+      <div style="padding:20px;border-radius:16px;background:#000;border:1px solid #1e293b;text-align:left;">
+        <p style="margin:0;font-size:14px;color:#cbd5e1;line-height:1.6;overflow-wrap:anywhere;">
           A Aula 2 traz a parte prática do operacional, por isso exige que você já tenha sua conta aberta na Tickmill. Assim que concluir o cadastro na corretora, a liberação da Aula 2 acontece após a confirmação do seu cadastro.
         </p>
         <!--
@@ -215,12 +393,12 @@
           TODO: substituir os placeholders de vídeo das Aulas 1, 2 e 3 pelos IDs definitivos
                em window.APRENDA_FOREX_CONFIG.
         -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+        <div class="cta-stack" style="margin-top:16px;">
           <a id="finalTickmillCta"
              href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
              target="_blank"
              rel="noopener noreferrer"
-             class="inline-flex items-center justify-center w-full px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm tracking-wide uppercase transition-all">
+             class="btn btn-primary">
             Abrir conta na Tickmill
           </a>
           <a id="finalWhatsappCta"
@@ -228,8 +406,9 @@
              target="_blank"
              rel="noopener noreferrer"
              aria-label="Já abri a conta no WhatsApp"
-             class="inline-flex items-center justify-center gap-2.5 w-full px-6 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm tracking-wide uppercase transition-all">
-            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+             class="btn btn-secondary"
+             style="gap:10px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
             </svg>
             Já abri a conta
@@ -240,26 +419,24 @@
   </section>
 
   <!-- RODAPÉ -->
-  <footer class="py-12 px-4 sm:px-6 bg-black text-slate-400 text-xs space-y-6 border-t border-slate-900">
-    <div class="max-w-4xl mx-auto space-y-4 text-center leading-relaxed">
-      <div class="space-y-1">
-        <p class="font-bold text-slate-300 tracking-wide">CT INVEST • APRENDA FOREX</p>
-        <p>Belo Horizonte - MG • Atendimento Direto: (31) 98531-0062</p>
+  <footer class="section" style="background:#000;border-top:1px solid #0f172a;color:#94a3b8;font-size:12px;">
+    <div class="section-inner section-inner-wide" style="text-align:center;line-height:1.6;">
+      <div>
+        <p style="margin:0;font-weight:700;color:#cbd5e1;letter-spacing:0.04em;">CT INVEST • APRENDA FOREX</p>
+        <p style="margin:4px 0 0;">Belo Horizonte - MG • Atendimento Direto: (31) 98531-0062</p>
       </div>
 
-      <div class="p-4 rounded-xl bg-slate-950 border border-slate-900 text-[11px] text-slate-400 space-y-2 text-justify sm:text-center">
-        <p class="font-semibold text-slate-300">AVISO DE RISCO INSTITUCIONAL E DISCLAIMER REGULATÓRIO:</p>
-        <p>
+      <div style="margin-top:16px;padding:16px;border-radius:12px;background:#020617;border:1px solid #0f172a;font-size:11px;color:#94a3b8;text-align:left;">
+        <p style="margin:0 0 8px;font-weight:600;color:#cbd5e1;">AVISO DE RISCO INSTITUCIONAL E DISCLAIMER REGULATÓRIO:</p>
+        <p style="margin:0;overflow-wrap:anywhere;">
           Operações em Forex e demais mercados de renda variável envolvem alto risco de perda patrimonial, inclusive perda total do capital.
           Rentabilidade passada não representa nem assegura resultados futuros. Este conteúdo tem natureza educacional e tecnológica e não constitui recomendação personalizada de investimento. Certifique-se de compreender os riscos e a adequação ao seu perfil antes de operar.
         </p>
       </div>
 
-      <p class="text-[10px] text-slate-400">
-        © 2026 CT Invest. Todos os direitos reservados.
-      </p>
-      <p class="text-[10px] text-slate-500">
-        <a href="../privacidade/" class="hover:text-sky-400 transition-colors">Política de Privacidade e Termos de Uso</a>
+      <p style="margin:16px 0 0;font-size:10px;">© 2026 CT Invest. Todos os direitos reservados.</p>
+      <p style="margin:8px 0 0;font-size:10px;">
+        <a href="../privacidade/" style="color:#38bdf8;text-decoration:none;">Política de Privacidade e Termos de Uso</a>
       </p>
     </div>
   </footer>
@@ -295,5 +472,6 @@
       }
     })();
   </script>
+</div>
 </body>
 </html>
