@@ -63,7 +63,11 @@
   </style>
 
 
+  <!-- Analytics global GA4 (G-8FN36VEHSY) -->
+  <script src="assets/js/analytics.js" defer></script>
+
   <!-- Meta Pixel Code (mario_cnpi) -->
+  <!-- TODO: migrar Meta Pixel para assets/js/analytics.js via CTINVEST_ANALYTICS_CONFIG.metaPixelId -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -100,7 +104,13 @@
 
     <!-- Canto Direito: Acesso Direto LUIGI -->
     <div>
-      <a data-luigi-login href="https://app.ctinvest.com.br/login" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700/60 hover:border-slate-500 text-xs font-semibold tracking-wide transition-all shadow-lg shadow-black/40">
+      <a data-luigi-login
+         href="https://app.ctinvest.com.br/login"
+         data-analytics-event="cta_click"
+         data-analytics-cta="luigi_login"
+         data-analytics-location="header"
+         data-analytics-destination="luigi"
+         class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700/60 hover:border-slate-500 text-xs font-semibold tracking-wide transition-all shadow-lg shadow-black/40">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>Acessar LUIGI</span>
         <svg class="w-3.5 h-3.5 ml-1 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,10 +184,22 @@
                 <span class="text-slate-200">Mário CNPI</span>
               </div>
             </div>
-            <a data-luigi-login href="https://app.ctinvest.com.br/login" class="block w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs tracking-wide transition-all text-center">
+            <a data-luigi-login
+               href="https://app.ctinvest.com.br/login"
+               data-analytics-event="cta_click"
+               data-analytics-cta="luigi_login"
+               data-analytics-location="hero_panel"
+               data-analytics-destination="luigi"
+               class="block w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs tracking-wide transition-all text-center">
               Acessar Painel Luigi
             </a>
-            <button onclick="openModal()" class="w-full mt-2 py-2.5 px-4 rounded-xl bg-transparent border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-white font-semibold text-xs tracking-wide transition-all text-center">
+            <button type="button"
+                    onclick="openModal()"
+                    data-analytics-event="cta_click"
+                    data-analytics-cta="signup_open"
+                    data-analytics-location="hero_panel"
+                    data-analytics-destination="signup_modal"
+                    class="w-full mt-2 py-2.5 px-4 rounded-xl bg-transparent border border-slate-700 hover:border-slate-500 text-slate-300 hover:text-white font-semibold text-xs tracking-wide transition-all text-center">
               Criar Conta Gratuita
             </button>
           </div>
@@ -241,7 +263,12 @@
                 Execução em nuvem (OnTick)
               </li>
             </ul>
-            <a href="copy-b3/" class="text-xs font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">Conhecer LP ➔</a>
+            <a href="copy-b3/"
+               data-analytics-event="cta_click"
+               data-analytics-cta="copy_b3_lp"
+               data-analytics-location="pillars"
+               data-analytics-destination="copy_b3"
+               class="text-xs font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">Conhecer LP ➔</a>
           </div>
         </div>
 
@@ -348,8 +375,21 @@
         </p>
       </div>
       <div class="flex items-center gap-6">
-        <a href="https://wa.me/5531985310062" target="_blank" class="hover:text-emerald-400 transition-colors font-mono">Contato: (31) 98531-0062</a>
-        <a data-luigi-login href="https://app.ctinvest.com.br/login" class="hover:text-white transition-colors">Área Logada</a>
+        <a href="https://wa.me/5531985310062"
+           target="_blank"
+           rel="noopener noreferrer"
+           data-analytics-event="cta_click"
+           data-analytics-cta="whatsapp_contact"
+           data-analytics-location="footer"
+           data-analytics-destination="whatsapp"
+           class="hover:text-emerald-400 transition-colors font-mono">Contato: (31) 98531-0062</a>
+        <a data-luigi-login
+           href="https://app.ctinvest.com.br/login"
+           data-analytics-event="cta_click"
+           data-analytics-cta="luigi_login"
+           data-analytics-location="footer"
+           data-analytics-destination="luigi"
+           class="hover:text-white transition-colors">Área Logada</a>
       </div>
     </div>
   </footer>
@@ -452,7 +492,14 @@
       </div>
 
       <div class="mt-6 pt-4 border-t border-slate-800/80 text-center text-xs text-slate-400">
-        Precisa de suporte? <a href="https://wa.me/5531985310062?text=Olá%20Mário,%20preciso%20de%20suporte%20no%20Luigi" target="_blank" class="text-emerald-400 hover:underline">Fale conosco no WhatsApp</a>
+        Precisa de suporte? <a href="https://wa.me/5531985310062?text=Olá%20Mário,%20preciso%20de%20suporte%20no%20Luigi"
+           target="_blank"
+           rel="noopener noreferrer"
+           data-analytics-event="cta_click"
+           data-analytics-cta="whatsapp_support"
+           data-analytics-location="auth_modal"
+           data-analytics-destination="whatsapp"
+           class="text-emerald-400 hover:underline">Fale conosco no WhatsApp</a>
       </div>
     </div>
   </div>

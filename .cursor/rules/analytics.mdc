@@ -1,0 +1,57 @@
+---
+description: Analytics GA4 obrigatorio em toda pagina HTML do ctinvest-web
+globs: **/*.{html,js}
+alwaysApply: true
+---
+
+# Analytics obrigatorio (ctinvest-web)
+
+Toda pagina HTML nova ou alterada neste repositorio DEVE incluir o modulo global de analytics.
+
+## Inclusao do script
+
+Use caminho relativo conforme a profundidade da pasta e `defer`:
+
+```html
+<!-- raiz (ex.: index.html) -->
+<script src="assets/js/analytics.js" defer></script>
+
+<!-- subpasta (ex.: aprenda-forex/, copy-b3/, privacidade/) -->
+<script src="../assets/js/analytics.js" defer></script>
+```
+
+- Measurement ID fixo: `G-8FN36VEHSY` (em `window.CTINVEST_ANALYTICS_CONFIG`)
+- Nao duplicar outro gtag/GA4 na pagina; use apenas `assets/js/analytics.js`
+- O modulo ja captura `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` e anexa nos eventos
+- Deve continuar seguro com bloqueadores (sem erros no console)
+
+## Marcacao de CTAs
+
+Todo botao/link de acao principal precisa de atributos de tracking:
+
+```html
+<a href="..."
+   data-analytics-event="cta_click"
+   data-analytics-cta="nome_do_cta"
+   data-analytics-location="hero"
+   data-analytics-destination="tickmill">
+  Texto do CTA
+</a>
+```
+
+Eventos padrao: `page_view` (automatico), `page_navigation` (carga), `cta_click` (CTAs).
+API manual: `window.ctInvestTrack('evento', { ... })`.
+
+## Links que nao podem mudar
+
+- Tickmill: manter `IB17745929` no link IB
+- WhatsApp Aprenda Forex: `5531985310062` com a mensagem `Já abri minha conta na tickmill, o que devo fazer?`
+- Nao usar travessoes em textos visiveis
+- Nao alterar layout so para plugar analytics
+
+## Checklist de nova pagina
+
+1. Incluir `analytics.js` com caminho relativo correto + `defer`
+2. Marcar CTAs com `data-analytics-*`
+3. Confirmar que links Tickmill/WhatsApp permaneceram intactos
+4. Nao introduzir erros se o script for bloqueado

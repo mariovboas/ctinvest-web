@@ -234,7 +234,11 @@
     };
   </script>
 
+  <!-- Analytics global GA4 (G-8FN36VEHSY) -->
+  <script src="../assets/js/analytics.js" defer></script>
+
   <!-- Meta Pixel Code (mario_cnpi) -->
+  <!-- TODO: migrar Meta Pixel para assets/js/analytics.js via CTINVEST_ANALYTICS_CONFIG.metaPixelId -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -290,14 +294,22 @@
            target="_blank"
            rel="noopener noreferrer"
            class="tickmill-logo-link"
-           aria-label="Tickmill">
+           aria-label="Tickmill"
+           data-analytics-event="cta_click"
+           data-analytics-cta="tickmill_logo"
+           data-analytics-location="header"
+           data-analytics-destination="tickmill">
           <img src="../assets/tickmill.png" alt="Tickmill" width="84" height="24">
         </a>
         <a id="headerTickmillCta"
            href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
            target="_blank"
            rel="noopener noreferrer"
-           class="header-tickmill-cta">
+           class="header-tickmill-cta"
+           data-analytics-event="cta_click"
+           data-analytics-cta="tickmill_open_account"
+           data-analytics-location="header"
+           data-analytics-destination="tickmill">
           Abrir conta Tickmill
         </a>
       </div>
@@ -321,12 +333,21 @@
       </p>
 
       <div class="cta-stack">
-        <a href="#aula-1" class="btn btn-primary">Assistir Aula 1 agora</a>
+        <a href="#aula-1"
+           class="btn btn-primary"
+           data-analytics-event="cta_click"
+           data-analytics-cta="watch_aula_1"
+           data-analytics-location="hero"
+           data-analytics-destination="aula_1">Assistir Aula 1 agora</a>
         <a id="heroTickmillCta"
            href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
            target="_blank"
            rel="noopener noreferrer"
-           class="btn btn-secondary">
+           class="btn btn-secondary"
+           data-analytics-event="cta_click"
+           data-analytics-cta="tickmill_open_account"
+           data-analytics-location="hero"
+           data-analytics-destination="tickmill">
           Abrir conta na Tickmill
         </a>
       </div>
@@ -361,14 +382,22 @@
            href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
            target="_blank"
            rel="noopener noreferrer"
-           class="btn btn-primary">
+           class="btn btn-primary"
+           data-analytics-event="cta_click"
+           data-analytics-cta="tickmill_open_account"
+           data-analytics-location="aula_1"
+           data-analytics-destination="tickmill">
           Abrir conta na Tickmill
         </a>
         <a id="aula1WhatsappCta"
            href="https://wa.me/5531985310062?text=J%C3%A1%20abri%20minha%20conta%20na%20tickmill%2C%20o%20que%20devo%20fazer%3F"
            target="_blank"
            rel="noopener noreferrer"
-           class="btn btn-secondary">
+           class="btn btn-secondary"
+           data-analytics-event="cta_click"
+           data-analytics-cta="whatsapp_conta_aberta"
+           data-analytics-location="aula_1"
+           data-analytics-destination="whatsapp">
           Já abri a conta: falar no WhatsApp
         </a>
       </div>
@@ -392,13 +421,23 @@
                (ex.: checagem de conta Tickmill / status do funil / entitlement).
           TODO: substituir os placeholders de vídeo das Aulas 1, 2 e 3 pelos IDs definitivos
                em window.APRENDA_FOREX_CONFIG.
+          TODO analytics: ao liberar Aula 2 no Luigi, chamar
+               window.ctInvestTrack('aula_2_unlocked', { source: 'luigi', step: 'aula_2' })
+          TODO analytics: ao liberar Aula 3 no Luigi, chamar
+               window.ctInvestTrack('aula_3_unlocked', { source: 'luigi', step: 'aula_3' })
+          TODO analytics: progressão das aulas no Luigi via
+               window.ctInvestTrack('aula_progress', { aula: 2, step: 'started' })
         -->
         <div class="cta-stack" style="margin-top:16px;">
           <a id="finalTickmillCta"
              href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
              target="_blank"
              rel="noopener noreferrer"
-             class="btn btn-primary">
+             class="btn btn-primary"
+             data-analytics-event="cta_click"
+             data-analytics-cta="tickmill_open_account"
+             data-analytics-location="final_aula_2"
+             data-analytics-destination="tickmill">
             Abrir conta na Tickmill
           </a>
           <a id="finalWhatsappCta"
@@ -407,7 +446,11 @@
              rel="noopener noreferrer"
              aria-label="Já abri a conta no WhatsApp"
              class="btn btn-secondary"
-             style="gap:10px;">
+             style="gap:10px;"
+             data-analytics-event="cta_click"
+             data-analytics-cta="whatsapp_conta_aberta"
+             data-analytics-location="final_aula_2"
+             data-analytics-destination="whatsapp">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
             </svg>
