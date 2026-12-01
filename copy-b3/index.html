@@ -55,6 +55,7 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body class="bg-black text-slate-100 antialiased selection:bg-emerald-600 selection:text-white">
+<div data-lead-gate="copy-b3" hidden aria-hidden="true"></div>
 
   <!-- CABEÇALHO LIMPO E DIRETO -->
   <header class="border-b border-slate-900 bg-black/90 backdrop-blur sticky top-0 z-50">
@@ -107,6 +108,10 @@
 
       <p class="text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
         Tenha em sua conta a disciplina operacional de um analista credenciado somada à inteligência quantitativa do Luigi. Sem necessidade de operar manualmente no pregão. Experimente o AutoSync por apenas <strong>R$ 1,00 no primeiro mês</strong>.
+      </p>
+
+      <p class="text-sm text-slate-400 font-medium leading-relaxed sm:text-center">
+        Condição válida somente para novas contas na assessoria da Nomos.
       </p>
 
       <!-- Chamada para Ação Principal -->
@@ -206,6 +211,9 @@
           <p class="text-xs text-slate-300 leading-relaxed">
             Libere o espelhamento em nuvem com a condição especial de primeiro mês e conecte sua conta em poucos cliques.
           </p>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Disponível exclusivamente para novas contas abertas na assessoria da Nomos.
+          </p>
         </div>
 
         <div class="p-6 rounded-2xl bg-slate-950 border border-slate-900 space-y-2">
@@ -250,7 +258,10 @@
       </div>
 
       <!-- BOTÃO FINAL DIRETO (R$ 1,00) -->
-      <div class="pt-2">
+      <div class="pt-2 space-y-3">
+        <p class="text-sm text-slate-400 font-medium leading-relaxed">
+          Disponível exclusivamente para novas contas abertas na assessoria da Nomos.
+        </p>
         <a href="https://wa.me/5531985310062?text=Ol%C3%A1%20M%C3%A1rio%2C%20quero%20ativar%20o%20AutoSync%20por%20R%24%201%20no%20primeiro%20m%C3%AAs"
            target="_blank"
            rel="noopener noreferrer"
@@ -290,5 +301,8 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-config.js"></script>
+  <script src="../assets/js/lead-gate.js"></script>
 </body>
 </html>
