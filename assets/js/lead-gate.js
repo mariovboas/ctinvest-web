@@ -66,8 +66,16 @@
     return String(value || '').replace(/\D/g, '');
   }
 
+  // Android autofill costuma enviar +55 / 55 (DDI). Mantemos so DDD + numero (10 ou 11 digitos).
+  function normalizeBrPhoneDigits(value) {
+    var d = onlyDigits(value);
+    if (d.indexOf('0055') === 0 && d.length >= 14) d = d.slice(4);
+    if (d.indexOf('55') === 0 && d.length >= 12) d = d.slice(2);
+    return d.slice(0, 11);
+  }
+
   function formatWhatsApp(value) {
-    var d = onlyDigits(value).slice(0, 11);
+    var d = normalizeBrPhoneDigits(value);
     if (d.length <= 2) return d.length ? '(' + d : '';
     if (d.length <= 7) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
     return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
@@ -209,7 +217,7 @@
       '    <label for="leadGateEmail">E-mail</label>',
       '    <input id="leadGateEmail" name="email" type="email" autocomplete="email" required placeholder="seu@email.com">',
       '    <label for="leadGateWhatsapp">WhatsApp com DDD</label>',
-      '    <input id="leadGateWhatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="numeric" required placeholder="(31) 99999-9999">',
+      '    <input id="leadGateWhatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required maxlength="16" placeholder="(99) 99999-9999">',
       '    <p class="lead-gate-privacy">Ao continuar, você concorda com a <a href="' + privacyHref() + '" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</p>',
       '    <button id="ctinvestLeadGateSubmit" type="submit">Liberar acesso agora</button>',
       '    <div id="ctinvestLeadGateError" role="alert"></div>',
@@ -227,9 +235,15 @@
     var errorEl = document.getElementById('ctinvestLeadGateError');
 
     if (whatsappInput) {
-      whatsappInput.addEventListener('input', function () {
-        whatsappInput.value = formatWhatsApp(whatsappInput.value);
+      function applyWhatsAppMask() {
+        var formatted = formatWhatsApp(whatsappInput.value);
+        if (whatsappInput.value !== formatted) whatsappInput.value = formatted;
+      }
+      // input + change/blur: cobre digitacao e autofill do Android (+55)
+      ['input', 'change', 'blur', 'keyup', 'paste'].forEach(function (evt) {
+        whatsappInput.addEventListener(evt, applyWhatsAppMask);
       });
+      applyWhatsAppMask();
     }
 
     if (fullNameInput) {
@@ -244,7 +258,8 @@
 
       var fullName = (fullNameInput.value || '').trim();
       var email = (emailInput.value || '').trim();
-      var whatsappDigits = onlyDigits(whatsappInput.value || '');
+      whatsappInput.value = formatWhatsApp(whatsappInput.value);
+      var whatsappDigits = normalizeBrPhoneDigits(whatsappInput.value || '');
 
       if (!fullName) {
         showError(errorEl, 'Informe seu nome completo.');
@@ -256,8 +271,8 @@
         emailInput.focus();
         return;
       }
-      if (whatsappDigits.length < 10) {
-        showError(errorEl, 'Informe um WhatsApp válido com DDD (pelo menos 10 dígitos).');
+      if (whatsappDigits.length < 10 || whatsappDigits.length > 11) {
+        showError(errorEl, 'Informe um WhatsApp válido com DDD, sem o código do país (+55).');
         whatsappInput.focus();
         return;
       }

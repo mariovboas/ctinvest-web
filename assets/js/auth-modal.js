@@ -47,8 +47,15 @@
     return String(value || '').replace(/\D/g, '');
   }
 
+  function normalizeBrPhoneDigits(value) {
+    var d = onlyDigits(value);
+    if (d.indexOf('0055') === 0 && d.length >= 14) d = d.slice(4);
+    if (d.indexOf('55') === 0 && d.length >= 12) d = d.slice(2);
+    return d.slice(0, 11);
+  }
+
   function formatWhatsApp(value) {
-    var d = onlyDigits(value).slice(0, 11);
+    var d = normalizeBrPhoneDigits(value);
     if (d.length <= 2) return d.length ? '(' + d : '';
     if (d.length <= 7) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
     return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
@@ -218,7 +225,7 @@
     try {
       setLoading(btn, true, 'Criando conta...');
       var client = ensureClient();
-      var whatsappDigits = onlyDigits(whatsapp);
+      var whatsappDigits = normalizeBrPhoneDigits(whatsapp);
       var signupResult = await client.auth.signUp({
         email: email.trim(),
         password: password,
@@ -319,8 +326,12 @@
 
     var whatsapp = $('signupWhatsapp');
     if (whatsapp) {
-      whatsapp.addEventListener('input', function () {
-        whatsapp.value = formatWhatsApp(whatsapp.value);
+      function applyWhatsAppMask() {
+        var formatted = formatWhatsApp(whatsapp.value);
+        if (whatsapp.value !== formatted) whatsapp.value = formatted;
+      }
+      ['input', 'change', 'blur', 'keyup', 'paste'].forEach(function (evt) {
+        whatsapp.addEventListener(evt, applyWhatsAppMask);
       });
     }
 
