@@ -381,7 +381,7 @@
     function markLesson1CompletedIfNeeded(current, duration) {
       if (lesson1CompletedLogged) return;
       if (!duration || duration <= 0) return;
-      if ((current / duration) < 0.85) return;
+      if ((current / duration) <= 0.50) return;
 
       var visitorId = getVisitorId();
       lesson1CompletedLogged = true;
