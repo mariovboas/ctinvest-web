@@ -148,6 +148,12 @@
     var lesson1CompletedLogged = false;
     var lesson1StartedLogged = false;
     var lesson1PollId = null;
+    var lesson1PlayerInited = false;
+    var lesson1MessageBound = false;
+    var lesson1ListenPollId = null;
+    var lesson1YtPlayer = null;
+    var lesson1LastCurrent = 0;
+    var lesson1LastDuration = 0;
 
     function uuid() {
       return safe(function () {
@@ -267,10 +273,155 @@
       return null;
     }
 
-    function initAula1Player() {
+    function ensureAula1IframeParams() {
+      return safe(function () {
+        var frame = document.getElementById('yt-aula-1');
+        if (!frame) return null;
+        var src = frame.getAttribute('src') || '';
+        if (!src) return frame;
+
+        var url;
+        try {
+          url = new URL(src, window.location.href);
+        } catch (e) {
+          return frame;
+        }
+
+        url.searchParams.set('enablejsapi', '1');
+        url.searchParams.set('rel', '0');
+        if (window.location && window.location.origin) {
+          url.searchParams.set('origin', window.location.origin);
+        }
+
+        var next = url.toString();
+        if (frame.getAttribute('src') !== next) {
+          frame.setAttribute('src', next);
+        }
+        return frame;
+      }) || null;
+    }
+
+    function markLesson1Started() {
+      if (lesson1StartedLogged) return;
+      lesson1StartedLogged = true;
+      safe(function () {
+        sessionStorage.setItem(LESSON1_STARTED_SESSION, '1');
+      });
+      logLeadEvent('lesson_1_started', 'Começou a assistir a Aula 1');
+      track('lesson_1_started', { page_path: window.location.pathname || '/' });
+    }
+
+    function markLesson1CompletedIfNeeded(current, duration) {
+      if (lesson1CompletedLogged) return;
+      if (!duration || duration <= 0) return;
+      if ((current / duration) < 0.85) return;
+
+      var visitorId = getVisitorId();
+      lesson1CompletedLogged = true;
+      markLesson1Completed(visitorId);
+      if (lesson1PollId) {
+        clearInterval(lesson1PollId);
+        lesson1PollId = null;
+      }
+      logLeadEvent('lesson_1_completed', 'Assistiu à Aula 1 completa');
+      track('lesson_1_completed', { page_path: window.location.pathname || '/' });
+    }
+
+    function startLesson1ProgressPoll() {
+      if (lesson1CompletedLogged || lesson1PollId) return;
+      lesson1PollId = setInterval(function () {
+        safe(function () {
+          if (lesson1YtPlayer && typeof lesson1YtPlayer.getCurrentTime === 'function') {
+            var duration = lesson1YtPlayer.getDuration ? lesson1YtPlayer.getDuration() : 0;
+            var current = lesson1YtPlayer.getCurrentTime();
+            markLesson1CompletedIfNeeded(current, duration);
+            return;
+          }
+          markLesson1CompletedIfNeeded(lesson1LastCurrent, lesson1LastDuration);
+        });
+      }, 2000);
+    }
+
+    function postListeningToAula1() {
       safe(function () {
         var frame = document.getElementById('yt-aula-1');
-        if (!frame || !window.YT || typeof window.YT.Player !== 'function') return;
+        if (!frame || !frame.contentWindow) return;
+        var payload = JSON.stringify({ event: 'listening', id: 'yt-aula-1' });
+        frame.contentWindow.postMessage(payload, '*');
+      });
+    }
+
+    function bindAula1MessageListener() {
+      if (lesson1MessageBound) return;
+      lesson1MessageBound = true;
+
+      window.addEventListener('message', function (event) {
+        safe(function () {
+          var origin = String(event && event.origin || '');
+          if (
+            origin.indexOf('youtube.com') === -1 &&
+            origin.indexOf('youtube-nocookie.com') === -1
+          ) {
+            return;
+          }
+
+          var data = event.data;
+          if (typeof data === 'string') {
+            try { data = JSON.parse(data); } catch (e) { return; }
+          }
+          if (!data || typeof data !== 'object') return;
+
+          // Play via postMessage (fallback se YT.Player atrasar)
+          if (data.event === 'onStateChange' && Number(data.info) === 1) {
+            markLesson1Started();
+            startLesson1ProgressPoll();
+          }
+
+          // Progresso via infoDelivery
+          if (data.event === 'infoDelivery' && data.info && typeof data.info === 'object') {
+            if (typeof data.info.currentTime === 'number') {
+              lesson1LastCurrent = data.info.currentTime;
+            }
+            if (typeof data.info.duration === 'number') {
+              lesson1LastDuration = data.info.duration;
+            }
+            if (Number(data.info.playerState) === 1) {
+              markLesson1Started();
+              startLesson1ProgressPoll();
+            }
+            markLesson1CompletedIfNeeded(lesson1LastCurrent, lesson1LastDuration);
+          }
+        });
+      });
+    }
+
+    function startListeningHandshake(frame) {
+      if (!frame) return;
+      postListeningToAula1();
+      frame.addEventListener('load', function () {
+        postListeningToAula1();
+      });
+
+      if (lesson1ListenPollId) clearInterval(lesson1ListenPollId);
+      var attempts = 0;
+      lesson1ListenPollId = setInterval(function () {
+        attempts += 1;
+        postListeningToAula1();
+        if (attempts >= 20 || lesson1StartedLogged) {
+          clearInterval(lesson1ListenPollId);
+          lesson1ListenPollId = null;
+        }
+      }, 500);
+    }
+
+    function initAula1Player() {
+      safe(function () {
+        var frame = ensureAula1IframeParams();
+        if (!frame) return;
+        if (lesson1PlayerInited) return;
+        if (!window.YT || typeof window.YT.Player !== 'function') return;
+
+        lesson1PlayerInited = true;
 
         var visitorId = getVisitorId();
         if (hasLesson1Completed(visitorId)) {
@@ -280,66 +431,37 @@
           return sessionStorage.getItem(LESSON1_STARTED_SESSION) === '1';
         });
 
-        function stopPoll() {
-          if (lesson1PollId) {
-            clearInterval(lesson1PollId);
-            lesson1PollId = null;
-          }
-        }
-
-        function checkCompletion(player) {
-          if (lesson1CompletedLogged) {
-            stopPoll();
-            return;
-          }
-          safe(function () {
-            var duration = typeof player.getDuration === 'function' ? player.getDuration() : 0;
-            var current = typeof player.getCurrentTime === 'function' ? player.getCurrentTime() : 0;
-            if (!duration || duration <= 0) return;
-            if ((current / duration) >= 0.85) {
-              lesson1CompletedLogged = true;
-              markLesson1Completed(visitorId);
-              stopPoll();
-              logLeadEvent('lesson_1_completed', 'Assistiu à Aula 1 completa');
-              track('lesson_1_completed', { page_path: window.location.pathname || '/' });
-            }
-          });
-        }
-
-        new window.YT.Player('yt-aula-1', {
+        lesson1YtPlayer = new window.YT.Player('yt-aula-1', {
           events: {
+            onReady: function () {
+              postListeningToAula1();
+            },
             onStateChange: function (event) {
               safe(function () {
                 if (!event || typeof event.data === 'undefined' || !window.YT || !window.YT.PlayerState) return;
                 var state = event.data;
                 var player = event.target;
+                lesson1YtPlayer = player || lesson1YtPlayer;
 
                 if (state === window.YT.PlayerState.PLAYING) {
-                  if (!lesson1StartedLogged) {
-                    lesson1StartedLogged = true;
-                    safe(function () {
-                      sessionStorage.setItem(LESSON1_STARTED_SESSION, '1');
-                    });
-                    logLeadEvent('lesson_1_started', 'Começou a assistir a Aula 1');
-                    track('lesson_1_started', { page_path: window.location.pathname || '/' });
-                  }
-                  if (!lesson1CompletedLogged && !lesson1PollId) {
-                    lesson1PollId = setInterval(function () {
-                      checkCompletion(player);
-                    }, 2000);
-                  }
+                  markLesson1Started();
+                  startLesson1ProgressPoll();
+                }
+
+                if (state === window.YT.PlayerState.ENDED) {
+                  markLesson1CompletedIfNeeded(
+                    player && player.getCurrentTime ? player.getCurrentTime() : lesson1LastCurrent,
+                    player && player.getDuration ? player.getDuration() : lesson1LastDuration
+                  );
                 }
 
                 if (
                   state === window.YT.PlayerState.PAUSED ||
-                  state === window.YT.PlayerState.ENDED ||
-                  state === window.YT.PlayerState.BUFFERING
+                  state === window.YT.PlayerState.ENDED
                 ) {
-                  if (state === window.YT.PlayerState.ENDED) {
-                    checkCompletion(player);
-                  }
-                  if (state !== window.YT.PlayerState.BUFFERING) {
-                    stopPoll();
+                  if (lesson1PollId) {
+                    clearInterval(lesson1PollId);
+                    lesson1PollId = null;
                   }
                 }
               });
@@ -351,7 +473,11 @@
 
     function loadYouTubeApi() {
       safe(function () {
-        if (!document.getElementById('yt-aula-1')) return;
+        var frame = ensureAula1IframeParams();
+        if (!frame) return;
+
+        bindAula1MessageListener();
+        startListeningHandshake(frame);
 
         var previous = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = function () {
@@ -366,17 +492,29 @@
           return;
         }
 
-        if (document.querySelector('script[src*="youtube.com/iframe_api"]')) return;
-
-        var tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        tag.async = true;
-        var first = document.getElementsByTagName('script')[0];
-        if (first && first.parentNode) {
-          first.parentNode.insertBefore(tag, first);
-        } else if (document.head) {
-          document.head.appendChild(tag);
+        if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+          var tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          tag.async = true;
+          var first = document.getElementsByTagName('script')[0];
+          if (first && first.parentNode) {
+            first.parentNode.insertBefore(tag, first);
+          } else if (document.head) {
+            document.head.appendChild(tag);
+          }
         }
+
+        // Retry curto caso a API chegue atrasada sem disparar o callback
+        var retries = 0;
+        var retryId = setInterval(function () {
+          retries += 1;
+          if (lesson1PlayerInited || (window.YT && window.YT.Player)) {
+            initAula1Player();
+            if (lesson1PlayerInited || retries >= 40) clearInterval(retryId);
+          } else if (retries >= 40) {
+            clearInterval(retryId);
+          }
+        }, 250);
       });
     }
 

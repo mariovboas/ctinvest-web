@@ -284,11 +284,9 @@
     };
   </script>
 
-  <!-- Analytics global GA4 (G-8FN36VEHSY) -->
-  <script src="../assets/js/analytics.js" defer></script>
-
   <!-- Meta Pixel Code (mario_cnpi) -->
   <!-- TODO: migrar Meta Pixel para assets/js/analytics.js via CTINVEST_ANALYTICS_CONFIG.metaPixelId -->
+  <!-- Analytics: carregar apos supabase-config.js no final do body -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -372,7 +370,7 @@
         <iframe
           id="yt-aula-1"
           title="Aula 1: Do Zero ao Forex"
-          src="https://www.youtube.com/embed/5M9OcyQSWx8?enablejsapi=1"
+          src="https://www.youtube.com/embed/5M9OcyQSWx8?enablejsapi=1&rel=0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
           loading="lazy"
@@ -522,7 +520,7 @@
         frame.setAttribute(
           'src',
           'https://www.youtube.com/embed/' + encodeURIComponent(videoId) +
-            '?enablejsapi=1' + (origin ? ('&origin=' + origin) : '')
+            '?enablejsapi=1&rel=0' + (origin ? ('&origin=' + origin) : '')
         );
       }
     })();
@@ -530,6 +528,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../assets/js/supabase-config.js"></script>
+  <!-- Analytics global GA4 (G-8FN36VEHSY): apos supabase-config -->
+  <script src="../assets/js/analytics.js"></script>
   <script src="../assets/js/lead-gate.js"></script>
 </div>
 </body>
