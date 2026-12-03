@@ -7,8 +7,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Analytics global GA4 (G-8FN36VEHSY) -->
-  <script src="../assets/js/analytics.js" defer></script>
+  <!-- Analytics: carregar apos supabase-config.js no final do body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -198,5 +197,7 @@
     </p>
   </footer>
 
+  <script src="../assets/js/supabase-config.js"></script>
+  <script src="../assets/js/analytics.js"></script>
 </body>
 </html>

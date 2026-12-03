@@ -200,10 +200,15 @@
 
     /**
      * Insert-only em public.site_lead_logs via REST (anon INSERT).
-     * Nunca usa .select() apos insert.
+     * Nunca usa .select() / Prefer return=representation.
+     * Leitura de visitor/lead sempre no momento do disparo.
      */
-    function logLeadEvent(eventType, actionLabel, extra) {
+    function sendSiteLeadLog(input) {
       return safe(function () {
+        var opts = input || {};
+        var eventType = opts.event_type || '';
+        var actionLabel = opts.action_label || eventType;
+        var metadata = opts.metadata || null;
         var url = window.LUIGI_SUPABASE_URL || '';
         var key = window.LUIGI_SUPABASE_ANON_KEY || '';
         if (!url || !key || !eventType) return Promise.resolve(false);
@@ -213,20 +218,17 @@
         var row = {
           event_type: eventType,
           page_path: window.location.pathname || '/',
-          action_label: actionLabel || eventType,
+          action_label: actionLabel,
           visitor_id: visitorId,
           lead_id: profile.lead_id || null,
           lead_name: profile.lead_name || profile.full_name || null,
           lead_email: profile.lead_email || profile.email || null
         };
-
-        if (extra && typeof extra === 'object') {
-          Object.keys(extra).forEach(function (k) {
-            if (extra[k] !== undefined) row[k] = extra[k];
-          });
+        if (metadata && typeof metadata === 'object') {
+          row.metadata = metadata;
         }
 
-        return fetch(url.replace(/\/$/, '') + '/rest/v1/site_lead_logs', {
+        return fetch(String(url).replace(/\/$/, '') + '/rest/v1/site_lead_logs', {
           method: 'POST',
           headers: {
             apikey: key,
@@ -234,7 +236,7 @@
             'Content-Type': 'application/json',
             Prefer: 'return=minimal'
           },
-          body: JSON.stringify([row]),
+          body: JSON.stringify(row),
           keepalive: true,
           mode: 'cors',
           credentials: 'omit'
@@ -246,7 +248,56 @@
       }) || Promise.resolve(false);
     }
 
+    function logLeadEvent(eventType, actionLabel, extra) {
+      var metadata = null;
+      if (extra && typeof extra === 'object') {
+        metadata = extra.metadata || extra;
+      }
+      return sendSiteLeadLog({
+        event_type: eventType,
+        action_label: actionLabel,
+        metadata: metadata
+      });
+    }
+
+    window.sendSiteLeadLog = sendSiteLeadLog;
     window.ctInvestLogLeadEvent = logLeadEvent;
+
+    function maybeLogPageView() {
+      safe(function () {
+        var path = window.location.pathname || '/';
+        var key = 'ctinvest_page_view_' + path;
+        var now = Date.now();
+        var last = Number(sessionStorage.getItem(key) || '0');
+        if (last && now - last < 10000) return;
+        sessionStorage.setItem(key, String(now));
+        sendSiteLeadLog({
+          event_type: 'page_view',
+          action_label: 'Visualizou ' + path,
+          metadata: { page_title: document.title || '' }
+        });
+      });
+    }
+
+    function appendVisitorIdToAppLinks() {
+      safe(function () {
+        var visitorId = getVisitorId();
+        if (!visitorId) return;
+        var links = document.querySelectorAll('a[href*="app.ctinvest.com.br"]');
+        Array.prototype.forEach.call(links, function (link) {
+          try {
+            var href = link.getAttribute('href') || '';
+            if (!href) return;
+            var url = new URL(href, window.location.href);
+            if (url.hostname.indexOf('app.ctinvest.com.br') === -1) return;
+            if (!url.searchParams.get('vid')) {
+              url.searchParams.set('vid', visitorId);
+              link.setAttribute('href', url.toString());
+            }
+          } catch (e) {}
+        });
+      });
+    }
 
     function resolveLeadLogFromEl(el) {
       if (!el) return null;
@@ -268,6 +319,19 @@
         return {
           event_type: 'cta_account_opened_whatsapp',
           action_label: 'Clicou em Já abri a conta (WhatsApp)'
+        };
+      }
+      var href = el.getAttribute('href') || '';
+      if (href.indexOf('app.ctinvest.com.br') !== -1 || cta.indexOf('luigi') !== -1) {
+        return {
+          event_type: 'cta_click',
+          action_label: 'Clicou em acesso Luigi / app'
+        };
+      }
+      if (el.getAttribute('data-analytics-event')) {
+        return {
+          event_type: 'cta_click',
+          action_label: el.getAttribute('data-analytics-cta') || 'Clique em CTA'
         };
       }
       return null;
@@ -307,7 +371,10 @@
       safe(function () {
         sessionStorage.setItem(LESSON1_STARTED_SESSION, '1');
       });
-      logLeadEvent('lesson_1_started', 'Começou a assistir a Aula 1');
+      sendSiteLeadLog({
+        event_type: 'lesson_1_started',
+        action_label: 'Começou a assistir a Aula 1'
+      });
       track('lesson_1_started', { page_path: window.location.pathname || '/' });
     }
 
@@ -323,7 +390,10 @@
         clearInterval(lesson1PollId);
         lesson1PollId = null;
       }
-      logLeadEvent('lesson_1_completed', 'Assistiu à Aula 1 completa');
+      sendSiteLeadLog({
+        event_type: 'lesson_1_completed',
+        action_label: 'Assistiu à Aula 1 completa'
+      });
       track('lesson_1_completed', { page_path: window.location.pathname || '/' });
     }
 
@@ -529,6 +599,8 @@
     onReady(function () {
       safe(function () {
         getVisitorId();
+        appendVisitorIdToAppLinks();
+        maybeLogPageView();
 
         track('page_navigation', {
           page_path: window.location.pathname || '/',
@@ -543,11 +615,24 @@
               var target = event.target;
               if (!target || typeof target.closest !== 'function') return;
 
-              var leadEl = target.closest('[data-lead-log-event], [data-analytics-cta], [data-analytics-destination]');
+              var leadEl = target.closest(
+                '[data-lead-log-event], [data-analytics-event], [data-analytics-cta], [data-analytics-destination], a[href*="app.ctinvest.com.br"]'
+              );
               if (leadEl) {
+                // Garante vid no momento do clique (caso o href tenha mudado)
+                if ((leadEl.getAttribute('href') || '').indexOf('app.ctinvest.com.br') !== -1) {
+                  appendVisitorIdToAppLinks();
+                }
                 var leadLog = resolveLeadLogFromEl(leadEl);
                 if (leadLog) {
-                  logLeadEvent(leadLog.event_type, leadLog.action_label);
+                  sendSiteLeadLog({
+                    event_type: leadLog.event_type,
+                    action_label: leadLog.action_label,
+                    metadata: {
+                      href: leadEl.getAttribute('href') || '',
+                      cta: leadEl.getAttribute('data-analytics-cta') || ''
+                    }
+                  });
                 }
               }
 
@@ -582,5 +667,6 @@
   } catch (e) {
     window.ctInvestTrack = function () {};
     window.ctInvestLogLeadEvent = function () { return Promise.resolve(false); };
+    window.sendSiteLeadLog = function () { return Promise.resolve(false); };
   }
 })();

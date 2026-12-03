@@ -1,6 +1,6 @@
 /**
  * Lead Gate: bloqueio inicial pedindo Nome, E-mail e WhatsApp.
- * Grava em public.site_leads e libera a pagina apos o envio.
+ * Grava em public.site_leads via REST nativo (sem CDN supabase-js) e libera a pagina.
  *
  * Marcador HTML:
  *   <div data-lead-gate="aprenda-forex" hidden></div>
@@ -11,6 +11,8 @@
 
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   var UTM_STORAGE_KEY = 'ctinvest_utm';
+  var VISITOR_KEY = 'ctinvest_visitor_id';
+  var PROFILE_KEY = 'ctinvest_lead_profile';
   var STYLE_ID = 'ctinvest-lead-gate-styles';
 
   function safe(fn) {
@@ -22,21 +24,52 @@
   }
 
   function unlockKey(sourcePage) {
+    return 'ctinvest_lead_unlocked_' + sourcePage;
+  }
+
+  function legacyUnlockKey(sourcePage) {
     return 'ctinvest_lead_gate_unlocked_' + sourcePage;
   }
 
   function isUnlocked(sourcePage) {
     return !!safe(function () {
-      return localStorage.getItem(unlockKey(sourcePage)) === '1' ||
-        sessionStorage.getItem(unlockKey(sourcePage)) === '1';
+      var modern = localStorage.getItem(unlockKey(sourcePage));
+      if (modern === 'true' || modern === '1') return true;
+      var legacy = localStorage.getItem(legacyUnlockKey(sourcePage));
+      if (legacy === '1' || legacy === 'true') return true;
+      var sessionModern = sessionStorage.getItem(unlockKey(sourcePage));
+      if (sessionModern === 'true' || sessionModern === '1') return true;
+      var sessionLegacy = sessionStorage.getItem(legacyUnlockKey(sourcePage));
+      return sessionLegacy === '1' || sessionLegacy === 'true';
     });
   }
 
   function markUnlocked(sourcePage) {
     safe(function () {
-      localStorage.setItem(unlockKey(sourcePage), '1');
-      sessionStorage.setItem(unlockKey(sourcePage), '1');
+      localStorage.setItem(unlockKey(sourcePage), 'true');
+      sessionStorage.setItem(unlockKey(sourcePage), 'true');
+      localStorage.setItem(legacyUnlockKey(sourcePage), '1');
+      sessionStorage.setItem(legacyUnlockKey(sourcePage), '1');
     });
+  }
+
+  function makeId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function getOrCreateVisitorId() {
+    var existing = safe(function () {
+      return (localStorage.getItem(VISITOR_KEY) || '').trim();
+    }) || '';
+    if (existing) return existing;
+    var vid = makeId();
+    safe(function () {
+      localStorage.setItem(VISITOR_KEY, vid);
+    });
+    return vid;
   }
 
   function readUtms() {
@@ -66,7 +99,6 @@
     return String(value || '').replace(/\D/g, '');
   }
 
-  // Android autofill costuma enviar +55 / 55 (DDI). Mantemos so DDD + numero (10 ou 11 digitos).
   function normalizeBrPhoneDigits(value) {
     var d = onlyDigits(value);
     if (d.indexOf('0055') === 0 && d.length >= 14) d = d.slice(4);
@@ -89,6 +121,72 @@
       }
     } catch (e) {}
     return '/privacidade/';
+  }
+
+  function supabaseRestConfig() {
+    var url = String(window.LUIGI_SUPABASE_URL || '').trim();
+    var key = String(window.LUIGI_SUPABASE_ANON_KEY || '').trim();
+    if (!url || !key || url.indexOf('[YOUR_') !== -1 || key.indexOf('[YOUR_') !== -1) {
+      throw new Error('Configure LUIGI_SUPABASE_URL e LUIGI_SUPABASE_ANON_KEY.');
+    }
+    return { url: url.replace(/\/$/, ''), key: key };
+  }
+
+  function restHeaders(key) {
+    return {
+      apikey: key,
+      Authorization: 'Bearer ' + key,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal'
+    };
+  }
+
+  function insertSiteLead(payload) {
+    var cfg = supabaseRestConfig();
+    return fetch(cfg.url + '/rest/v1/site_leads', {
+      method: 'POST',
+      headers: restHeaders(cfg.key),
+      body: JSON.stringify(payload),
+      keepalive: true,
+      mode: 'cors',
+      credentials: 'omit'
+    }).then(function (response) {
+      if (!response.ok) {
+        return response.text().then(function (text) {
+          var err = new Error(text || ('HTTP ' + response.status));
+          err.status = response.status;
+          throw err;
+        });
+      }
+      return true;
+    });
+  }
+
+  function insertLeadCapturedLog(input) {
+    return safe(function () {
+      var cfg = supabaseRestConfig();
+      var row = {
+        lead_id: input.leadId || null,
+        visitor_id: input.visitorId || null,
+        lead_name: input.fullName || null,
+        lead_email: input.email || null,
+        event_type: 'lead_captured',
+        page_path: window.location.pathname || ('/' + input.sourcePage),
+        action_label: 'Preencheu cadastro (' + input.sourcePage + ')'
+      };
+      return fetch(cfg.url + '/rest/v1/site_lead_logs', {
+        method: 'POST',
+        headers: restHeaders(cfg.key),
+        body: JSON.stringify(row),
+        keepalive: true,
+        mode: 'cors',
+        credentials: 'omit'
+      }).then(function () {
+        return true;
+      }).catch(function () {
+        return false;
+      });
+    }) || Promise.resolve(false);
   }
 
   function injectStyles() {
@@ -165,18 +263,6 @@
     }
   }
 
-  function ensureClient() {
-    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-      throw new Error('Biblioteca Supabase nao carregada.');
-    }
-    var url = window.LUIGI_SUPABASE_URL || '';
-    var key = window.LUIGI_SUPABASE_ANON_KEY || '';
-    if (!url || !key || url.indexOf('[YOUR_') !== -1 || key.indexOf('[YOUR_') !== -1) {
-      throw new Error('Configure LUIGI_SUPABASE_URL e LUIGI_SUPABASE_ANON_KEY.');
-    }
-    return window.supabase.createClient(url, key);
-  }
-
   function showError(el, message) {
     if (!el) return;
     if (!message) {
@@ -243,7 +329,6 @@
     ].join('');
 
     overlay.querySelector('.lead-gate-sub').textContent = subtitleFor(sourcePage);
-
     document.body.appendChild(overlay);
 
     var form = document.getElementById('ctinvestLeadGateForm');
@@ -258,7 +343,6 @@
         var formatted = formatWhatsApp(whatsappInput.value);
         if (whatsappInput.value !== formatted) whatsappInput.value = formatted;
       }
-      // input + change/blur: cobre digitacao e autofill do Android (+55)
       ['input', 'change', 'blur', 'keyup', 'paste'].forEach(function (evt) {
         whatsappInput.addEventListener(evt, applyWhatsAppMask);
       });
@@ -300,7 +384,11 @@
       submitBtn.textContent = 'Enviando...';
 
       var utm = readUtms();
+      var visitorId = getOrCreateVisitorId();
+      var leadId = makeId();
       var payload = {
+        id: leadId,
+        visitor_id: visitorId,
         full_name: fullName,
         email: email,
         whatsapp: whatsappDigits,
@@ -312,39 +400,40 @@
         utm_term: utm.utm_term || null
       };
 
-      Promise.resolve()
+      insertSiteLead(payload)
         .then(function () {
-          return ensureClient().from('site_leads').insert([payload]);
-        })
-        .then(function (result) {
-          if (result && result.error) {
-            throw result.error;
-          }
-          // Sem .select() apos insert: guarda perfil local para site_lead_logs
           safe(function () {
-            localStorage.setItem('ctinvest_lead_profile', JSON.stringify({
-              lead_id: null,
-              lead_name: fullName,
-              lead_email: email,
+            localStorage.setItem(unlockKey(sourcePage), 'true');
+            localStorage.setItem(PROFILE_KEY, JSON.stringify({
+              lead_id: leadId,
               full_name: fullName,
               email: email,
               whatsapp: whatsappDigits,
-              source_page: sourcePage
+              lead_name: fullName,
+              lead_email: email,
+              source_page: sourcePage,
+              visitor_id: visitorId
             }));
-            if (!localStorage.getItem('ctinvest_visitor_id')) {
-              var vid = (window.crypto && window.crypto.randomUUID)
-                ? window.crypto.randomUUID()
-                : ('v-' + Date.now().toString(36));
-              localStorage.setItem('ctinvest_visitor_id', vid);
-            }
           });
           markUnlocked(sourcePage);
           trackSubmit(sourcePage);
-          removeOverlay();
+
+          return insertLeadCapturedLog({
+            leadId: leadId,
+            visitorId: visitorId,
+            fullName: fullName,
+            email: email,
+            sourcePage: sourcePage
+          }).then(function () {
+            removeOverlay();
+          });
         })
         .catch(function (err) {
           var message = (err && (err.message || err.error_description)) ||
             'Não foi possível liberar o acesso agora. Tente novamente.';
+          if (String(message).length > 180) {
+            message = 'Não foi possível liberar o acesso agora. Tente novamente.';
+          }
           showError(errorEl, message);
           submitBtn.disabled = false;
           submitBtn.textContent = 'Liberar acesso agora';
