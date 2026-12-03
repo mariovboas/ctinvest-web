@@ -142,6 +142,244 @@
     // TODO: window.ctInvestTrack('aula_3_unlocked', { source: 'luigi' }) quando liberar Aula 3
     // TODO: window.ctInvestTrack('aula_progress', { aula: 2, step: 'started' }) na progressão do funil no Luigi
 
+    var VISITOR_KEY = 'ctinvest_visitor_id';
+    var LEAD_PROFILE_KEY = 'ctinvest_lead_profile';
+    var LESSON1_STARTED_SESSION = 'ctinvest_lesson_1_started';
+    var lesson1CompletedLogged = false;
+    var lesson1StartedLogged = false;
+    var lesson1PollId = null;
+
+    function uuid() {
+      return safe(function () {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      }) || ('v-' + String(Date.now()));
+    }
+
+    function getVisitorId() {
+      return safe(function () {
+        var id = localStorage.getItem(VISITOR_KEY);
+        if (!id) {
+          id = uuid();
+          localStorage.setItem(VISITOR_KEY, id);
+        }
+        return id;
+      }) || uuid();
+    }
+
+    function getLeadProfile() {
+      return safe(function () {
+        var raw = localStorage.getItem(LEAD_PROFILE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      }) || {};
+    }
+
+    function lesson1CompletedKey(visitorId) {
+      return 'ctinvest_lesson_1_completed_' + visitorId;
+    }
+
+    function hasLesson1Completed(visitorId) {
+      return !!safe(function () {
+        return localStorage.getItem(lesson1CompletedKey(visitorId)) === '1';
+      });
+    }
+
+    function markLesson1Completed(visitorId) {
+      safe(function () {
+        localStorage.setItem(lesson1CompletedKey(visitorId), '1');
+      });
+    }
+
+    /**
+     * Insert-only em public.site_lead_logs via REST (anon INSERT).
+     * Nunca usa .select() apos insert.
+     */
+    function logLeadEvent(eventType, actionLabel, extra) {
+      return safe(function () {
+        var url = window.LUIGI_SUPABASE_URL || '';
+        var key = window.LUIGI_SUPABASE_ANON_KEY || '';
+        if (!url || !key || !eventType) return Promise.resolve(false);
+
+        var visitorId = getVisitorId();
+        var profile = getLeadProfile();
+        var row = {
+          event_type: eventType,
+          page_path: window.location.pathname || '/',
+          action_label: actionLabel || eventType,
+          visitor_id: visitorId,
+          lead_id: profile.lead_id || null,
+          lead_name: profile.lead_name || profile.full_name || null,
+          lead_email: profile.lead_email || profile.email || null
+        };
+
+        if (extra && typeof extra === 'object') {
+          Object.keys(extra).forEach(function (k) {
+            if (extra[k] !== undefined) row[k] = extra[k];
+          });
+        }
+
+        return fetch(url.replace(/\/$/, '') + '/rest/v1/site_lead_logs', {
+          method: 'POST',
+          headers: {
+            apikey: key,
+            Authorization: 'Bearer ' + key,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify([row]),
+          keepalive: true,
+          mode: 'cors',
+          credentials: 'omit'
+        }).then(function (res) {
+          return !!(res && res.ok);
+        }).catch(function () {
+          return false;
+        });
+      }) || Promise.resolve(false);
+    }
+
+    window.ctInvestLogLeadEvent = logLeadEvent;
+
+    function resolveLeadLogFromEl(el) {
+      if (!el) return null;
+      var explicit = el.getAttribute('data-lead-log-event');
+      if (explicit) {
+        return {
+          event_type: explicit,
+          action_label: el.getAttribute('data-lead-log-label') || explicit
+        };
+      }
+      var cta = el.getAttribute('data-analytics-cta') || '';
+      if (cta === 'tickmill_open_account') {
+        return {
+          event_type: 'cta_tickmill_click',
+          action_label: 'Clicou em abrir conta na Tickmill'
+        };
+      }
+      if (cta === 'whatsapp_conta_aberta') {
+        return {
+          event_type: 'cta_account_opened_whatsapp',
+          action_label: 'Clicou em Já abri a conta (WhatsApp)'
+        };
+      }
+      return null;
+    }
+
+    function initAula1Player() {
+      safe(function () {
+        var frame = document.getElementById('yt-aula-1');
+        if (!frame || !window.YT || typeof window.YT.Player !== 'function') return;
+
+        var visitorId = getVisitorId();
+        if (hasLesson1Completed(visitorId)) {
+          lesson1CompletedLogged = true;
+        }
+        lesson1StartedLogged = !!safe(function () {
+          return sessionStorage.getItem(LESSON1_STARTED_SESSION) === '1';
+        });
+
+        function stopPoll() {
+          if (lesson1PollId) {
+            clearInterval(lesson1PollId);
+            lesson1PollId = null;
+          }
+        }
+
+        function checkCompletion(player) {
+          if (lesson1CompletedLogged) {
+            stopPoll();
+            return;
+          }
+          safe(function () {
+            var duration = typeof player.getDuration === 'function' ? player.getDuration() : 0;
+            var current = typeof player.getCurrentTime === 'function' ? player.getCurrentTime() : 0;
+            if (!duration || duration <= 0) return;
+            if ((current / duration) >= 0.85) {
+              lesson1CompletedLogged = true;
+              markLesson1Completed(visitorId);
+              stopPoll();
+              logLeadEvent('lesson_1_completed', 'Assistiu à Aula 1 completa');
+              track('lesson_1_completed', { page_path: window.location.pathname || '/' });
+            }
+          });
+        }
+
+        new window.YT.Player('yt-aula-1', {
+          events: {
+            onStateChange: function (event) {
+              safe(function () {
+                if (!event || typeof event.data === 'undefined' || !window.YT || !window.YT.PlayerState) return;
+                var state = event.data;
+                var player = event.target;
+
+                if (state === window.YT.PlayerState.PLAYING) {
+                  if (!lesson1StartedLogged) {
+                    lesson1StartedLogged = true;
+                    safe(function () {
+                      sessionStorage.setItem(LESSON1_STARTED_SESSION, '1');
+                    });
+                    logLeadEvent('lesson_1_started', 'Começou a assistir a Aula 1');
+                    track('lesson_1_started', { page_path: window.location.pathname || '/' });
+                  }
+                  if (!lesson1CompletedLogged && !lesson1PollId) {
+                    lesson1PollId = setInterval(function () {
+                      checkCompletion(player);
+                    }, 2000);
+                  }
+                }
+
+                if (
+                  state === window.YT.PlayerState.PAUSED ||
+                  state === window.YT.PlayerState.ENDED ||
+                  state === window.YT.PlayerState.BUFFERING
+                ) {
+                  if (state === window.YT.PlayerState.ENDED) {
+                    checkCompletion(player);
+                  }
+                  if (state !== window.YT.PlayerState.BUFFERING) {
+                    stopPoll();
+                  }
+                }
+              });
+            }
+          }
+        });
+      });
+    }
+
+    function loadYouTubeApi() {
+      safe(function () {
+        if (!document.getElementById('yt-aula-1')) return;
+
+        var previous = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          safe(function () {
+            if (typeof previous === 'function') previous();
+          });
+          initAula1Player();
+        };
+
+        if (window.YT && window.YT.Player) {
+          initAula1Player();
+          return;
+        }
+
+        if (document.querySelector('script[src*="youtube.com/iframe_api"]')) return;
+
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        var first = document.getElementsByTagName('script')[0];
+        if (first && first.parentNode) {
+          first.parentNode.insertBefore(tag, first);
+        } else if (document.head) {
+          document.head.appendChild(tag);
+        }
+      });
+    }
+
     function onReady(fn) {
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', fn);
@@ -152,6 +390,8 @@
 
     onReady(function () {
       safe(function () {
+        getVisitorId();
+
         track('page_navigation', {
           page_path: window.location.pathname || '/',
           page_title: document.title || '',
@@ -164,6 +404,15 @@
             safe(function () {
               var target = event.target;
               if (!target || typeof target.closest !== 'function') return;
+
+              var leadEl = target.closest('[data-lead-log-event], [data-analytics-cta], [data-analytics-destination]');
+              if (leadEl) {
+                var leadLog = resolveLeadLogFromEl(leadEl);
+                if (leadLog) {
+                  logLeadEvent(leadLog.event_type, leadLog.action_label);
+                }
+              }
+
               var el = target.closest('[data-analytics-event]');
               if (!el) return;
 
@@ -188,9 +437,12 @@
           },
           true
         );
+
+        loadYouTubeApi();
       });
     });
   } catch (e) {
     window.ctInvestTrack = function () {};
+    window.ctInvestLogLeadEvent = function () { return Promise.resolve(false); };
   }
 })();

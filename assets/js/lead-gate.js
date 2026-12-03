@@ -202,6 +202,16 @@
     });
   }
 
+  function subtitleFor(sourcePage) {
+    if (sourcePage === 'aprenda-forex') {
+      return 'Preencha seus dados abaixo para liberar a Aula 1 gratuita agora.';
+    }
+    if (sourcePage === 'copy-b3') {
+      return 'Preencha seus dados abaixo para liberar as informações e o acesso do Copy B3.';
+    }
+    return 'Preencha seus dados abaixo para liberar o acesso agora.';
+  }
+
   function renderGate(sourcePage) {
     injectStyles();
     setBodyLocked(true);
@@ -212,10 +222,11 @@
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'ctinvestLeadGateTitle');
 
+    var privacyUrl = privacyHref();
     overlay.innerHTML = [
       '<div id="ctinvestLeadGateCard">',
       '  <h2 id="ctinvestLeadGateTitle">Você está a um passo...</h2>',
-      '  <p class="lead-gate-sub">Informe seus dados para liberar o acesso imediato a este conteúdo.</p>',
+      '  <p class="lead-gate-sub"></p>',
       '  <p class="lead-gate-required-note"><span class="req">*</span> Campos obrigatórios</p>',
       '  <form id="ctinvestLeadGateForm" novalidate>',
       '    <label for="leadGateFullName">Nome completo <span class="req" aria-hidden="true">*</span></label>',
@@ -224,12 +235,14 @@
       '    <input id="leadGateEmail" name="email" type="email" autocomplete="email" required placeholder="seu@email.com">',
       '    <label for="leadGateWhatsapp">WhatsApp com DDD <span class="req" aria-hidden="true">*</span></label>',
       '    <input id="leadGateWhatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required maxlength="16" placeholder="(99) 99999-9999">',
-      '    <p class="lead-gate-privacy">Ao continuar, você concorda com a <a href="' + privacyHref() + '" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</p>',
+      '    <p class="lead-gate-privacy">Seus dados são usados apenas para liberar seu acesso e manter o contato do funil. Veja nossa <a href="' + privacyUrl + '" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</p>',
       '    <button id="ctinvestLeadGateSubmit" type="submit">Liberar acesso agora</button>',
       '    <div id="ctinvestLeadGateError" role="alert"></div>',
       '  </form>',
       '</div>'
     ].join('');
+
+    overlay.querySelector('.lead-gate-sub').textContent = subtitleFor(sourcePage);
 
     document.body.appendChild(overlay);
 
@@ -307,6 +320,24 @@
           if (result && result.error) {
             throw result.error;
           }
+          // Sem .select() apos insert: guarda perfil local para site_lead_logs
+          safe(function () {
+            localStorage.setItem('ctinvest_lead_profile', JSON.stringify({
+              lead_id: null,
+              lead_name: fullName,
+              lead_email: email,
+              full_name: fullName,
+              email: email,
+              whatsapp: whatsappDigits,
+              source_page: sourcePage
+            }));
+            if (!localStorage.getItem('ctinvest_visitor_id')) {
+              var vid = (window.crypto && window.crypto.randomUUID)
+                ? window.crypto.randomUUID()
+                : ('v-' + Date.now().toString(36));
+              localStorage.setItem('ctinvest_visitor_id', vid);
+            }
+          });
           markUnlocked(sourcePage);
           trackSubmit(sourcePage);
           removeOverlay();

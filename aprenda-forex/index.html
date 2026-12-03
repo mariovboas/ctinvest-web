@@ -183,35 +183,85 @@
       height: 100%;
       border: 0;
     }
+    .eyebrow {
+      display: block;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      color: #38bdf8;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .step-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: #000;
+      border: 1px solid #1e293b;
+      text-align: left;
+    }
+    .step-card + .step-card { margin-top: 16px; }
+    .step-label {
+      display: block;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      color: #38bdf8;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .step-card p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .journey-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .journey-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: #000;
+      border: 1px solid #1e293b;
+      text-align: left;
+    }
+    .journey-item strong {
+      display: block;
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .journey-item span {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .btn-wa { gap: 10px; }
     @media (min-width: 640px) {
       .site-header-inner { padding: 16px 24px; gap: 16px; }
       .site-brand { font-size: 1.5rem; }
       .tickmill-logo-link, .tickmill-logo-link img { width: 120px; }
-      .header-tickmill-cta {
-        display: inline-flex;
-        align-items: center;
-        padding: 8px 16px;
-        border-radius: 8px;
-        background: #10b981;
-        color: #020617;
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        text-decoration: none;
-      }
       .section { padding: 64px 24px; }
       .cta-stack {
         flex-direction: row;
         flex-wrap: wrap;
-        justify-content: center;
+        justify-content: flex-start;
       }
-      .cta-stack .btn { width: auto; min-width: 220px; }
+      .cta-stack .btn { width: auto; min-width: 240px; }
       .hero-desktop-center { text-align: center !important; }
-      .hero-title .accent {
-        color: transparent;
-        background-image: linear-gradient(to right, #38bdf8, #3b82f6);
-        -webkit-background-clip: text;
-        background-clip: text;
+      .cta-stack.center-ctas { justify-content: center; }
+      .journey-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
   </style>
@@ -276,7 +326,7 @@
 <div data-lead-gate="aprenda-forex" hidden aria-hidden="true"></div>
 <div class="page-shell">
 
-  <!-- CABEÇALHO LIMPO E DIRETO -->
+  <!-- CABEÇALHO LIMPO -->
   <header class="site-header">
     <div class="site-header-inner">
       <a href="./" class="site-brand">
@@ -289,174 +339,146 @@
         </span>
       </a>
 
-      <div style="display:flex;align-items:center;gap:8px;flex:0 0 auto;">
-        <a id="headerTickmillLogo"
-           href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="tickmill-logo-link"
-           aria-label="Tickmill"
-           data-analytics-event="cta_click"
-           data-analytics-cta="tickmill_logo"
-           data-analytics-location="header"
-           data-analytics-destination="tickmill">
-          <img src="../assets/tickmill.png" alt="Tickmill" width="84" height="24">
-        </a>
-        <a id="headerTickmillCta"
-           href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="header-tickmill-cta"
-           data-analytics-event="cta_click"
-           data-analytics-cta="tickmill_open_account"
-           data-analytics-location="header"
-           data-analytics-destination="tickmill">
-          Abrir conta Tickmill
-        </a>
-      </div>
+      <a id="headerTickmillLogo"
+         href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="tickmill-logo-link"
+         aria-label="Tickmill"
+         data-analytics-event="cta_click"
+         data-analytics-cta="tickmill_logo"
+         data-analytics-location="header"
+         data-analytics-destination="tickmill">
+        <img src="../assets/tickmill.png" alt="Tickmill" width="84" height="24">
+      </a>
     </div>
   </header>
 
-  <!-- DOBRA 1: HERO -->
+  <!-- HERO -->
   <section class="section" style="border-bottom:1px solid #0f172a;background:linear-gradient(to bottom,#020617,#000);">
     <div class="section-inner hero-desktop-center" style="text-align:left;">
       <div class="hero-badge">
         <span style="width:8px;height:8px;border-radius:999px;background:#38bdf8;flex:0 0 auto;"></span>
-        <span>3 Aulas Gratuitas • Forex • Luigi</span>
+        <span>3 Aulas Gratuitas · Forex · Luigi</span>
       </div>
 
-      <h1 class="hero-title">
-        Aprenda Forex, mesmo que você seja um completo iniciante, <span class="accent">em três aulas.</span>
-      </h1>
+      <h1 class="hero-title">Sua jornada no Forex começa aqui.</h1>
 
       <p class="hero-sub">
-        Em três aulas, você vai aprender os fundamentos do Forex, gestão de risco e um operacional para começar imediatamente, tudo na prática, sem enrolação.
+        Você já garantiu seu acesso. Agora dê o primeiro passo para entender como funciona o mercado Forex.
       </p>
-
-      <div class="cta-stack">
-        <a href="#aula-1"
-           class="btn btn-primary"
-           data-analytics-event="cta_click"
-           data-analytics-cta="watch_aula_1"
-           data-analytics-location="hero"
-           data-analytics-destination="aula_1">Assistir Aula 1 agora</a>
-        <a id="heroTickmillCta"
-           href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn btn-secondary"
-           data-analytics-event="cta_click"
-           data-analytics-cta="tickmill_open_account"
-           data-analytics-location="hero"
-           data-analytics-destination="tickmill">
-          Abrir conta na Tickmill
-        </a>
-      </div>
     </div>
   </section>
 
-  <!-- DOBRA 2: AULA 1 + PLAYER -->
+  <!-- AULA 1 EM DESTAQUE -->
   <section id="aula-1" class="section" style="border-bottom:1px solid #0f172a;background:#000;">
     <div class="section-inner section-inner-wide" style="text-align:center;">
       <div style="margin-bottom:24px;">
-        <span style="display:block;font-size:12px;font-family:ui-monospace,monospace;color:#38bdf8;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;">Aula 1</span>
-        <h2 style="margin:8px 0 0;font-size:clamp(1.4rem,5vw,2.25rem);font-weight:800;color:#fff;overflow-wrap:anywhere;">Assista a Aula 1 agora</h2>
+        <span class="eyebrow">Sua jornada · Aula 1 de 3</span>
+        <h2 style="margin:8px 0 0;font-size:clamp(1.4rem,5vw,2.25rem);font-weight:800;color:#fff;overflow-wrap:anywhere;">Aula 1: Do Zero ao Forex</h2>
         <p style="margin:12px auto 0;max-width:36rem;font-size:14px;color:#94a3b8;line-height:1.6;overflow-wrap:anywhere;">
-          Player abaixo. Quando terminar, abra sua conta na Tickmill e avance para a Aula 2 no Luigi.
+          Conheça os fundamentos e entenda como funciona esse mercado.
         </p>
       </div>
 
       <div class="video-frame">
         <iframe
-          id="aula1YoutubeFrame"
-          title="Aula 1: Aprenda Forex"
-          src="https://www.youtube.com/embed/5M9OcyQSWx8"
+          id="yt-aula-1"
+          title="Aula 1: Do Zero ao Forex"
+          src="https://www.youtube.com/embed/5M9OcyQSWx8?enablejsapi=1"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
       </div>
-
-      <div class="cta-stack" style="margin-top:24px;">
-        <a id="aula1TickmillCta"
-           href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn btn-primary"
-           data-analytics-event="cta_click"
-           data-analytics-cta="tickmill_open_account"
-           data-analytics-location="aula_1"
-           data-analytics-destination="tickmill">
-          Abrir conta na Tickmill
-        </a>
-        <a id="aula1WhatsappCta"
-           href="https://wa.me/5531985310062?text=J%C3%A1%20abri%20minha%20conta%20na%20tickmill%2C%20o%20que%20devo%20fazer%3F"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn btn-secondary"
-           data-analytics-event="cta_click"
-           data-analytics-cta="whatsapp_conta_aberta"
-           data-analytics-location="aula_1"
-           data-analytics-destination="whatsapp">
-          Já abri a conta: falar no WhatsApp
-        </a>
-      </div>
     </div>
   </section>
 
-  <!-- DOBRA 4: CTA FINAL AULA 1 → AULA 2 -->
+  <!-- PROXIMA ETAPA: 2 PASSOS PARA AULA 2 NO LUIGI -->
   <section class="section" style="border-bottom:1px solid #0f172a;background:#020617;">
-    <div class="section-inner" style="text-align:center;">
-      <div style="margin-bottom:20px;">
-        <span style="display:block;font-size:12px;font-family:ui-monospace,monospace;color:#38bdf8;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;">Próximo Passo</span>
-        <h2 style="margin:8px 0 0;font-size:clamp(1.35rem,5vw,1.875rem);font-weight:800;color:#fff;overflow-wrap:anywhere;">Libere a Aula 2 após abrir sua conta na Tickmill</h2>
+    <div class="section-inner">
+      <div style="margin-bottom:20px;text-align:left;">
+        <span class="eyebrow">Próxima etapa</span>
+        <h2 style="margin:8px 0 0;font-size:clamp(1.35rem,5vw,1.875rem);font-weight:800;color:#fff;overflow-wrap:anywhere;">Vamos colocar em prática?</h2>
+        <p style="margin:12px 0 0;font-size:14px;color:#cbd5e1;line-height:1.6;overflow-wrap:anywhere;">
+          Na Aula 2, dentro do Luigi, você vai acompanhar uma demonstração prática comigo. Para participar, prepare seu acesso à plataforma Tickmill seguindo os dois passos abaixo.
+        </p>
       </div>
 
-      <div style="padding:20px;border-radius:16px;background:#000;border:1px solid #1e293b;text-align:left;">
-        <p style="margin:0;font-size:14px;color:#cbd5e1;line-height:1.6;overflow-wrap:anywhere;">
-          A Aula 2 traz a parte prática do operacional, por isso exige que você já tenha sua conta aberta na Tickmill. Assim que concluir o cadastro na corretora, a liberação da Aula 2 acontece após a confirmação do seu cadastro.
-        </p>
-        <!--
-          TODO: plugar aqui a validação/liberação da Aula 2 no Luigi
-               (ex.: checagem de conta Tickmill / status do funil / entitlement).
-          TODO: substituir os placeholders de vídeo das Aulas 1, 2 e 3 pelos IDs definitivos
-               em window.APRENDA_FOREX_CONFIG.
-          TODO analytics: ao liberar Aula 2 no Luigi, chamar
-               window.ctInvestTrack('aula_2_unlocked', { source: 'luigi', step: 'aula_2' })
-          TODO analytics: ao liberar Aula 3 no Luigi, chamar
-               window.ctInvestTrack('aula_3_unlocked', { source: 'luigi', step: 'aula_3' })
-          TODO analytics: progressão das aulas no Luigi via
-               window.ctInvestTrack('aula_progress', { aula: 2, step: 'started' })
-        -->
+      <!--
+        TODO: plugar validação/liberação da Aula 2 no Luigi
+             (ex.: checagem de conta Tickmill / status do funil / entitlement).
+        TODO analytics: window.ctInvestTrack('aula_2_unlocked', { source: 'luigi', step: 'aula_2' })
+        TODO analytics: window.ctInvestTrack('aula_3_unlocked', { source: 'luigi', step: 'aula_3' })
+        TODO analytics: window.ctInvestTrack('aula_progress', { aula: 2, step: 'started' })
+      -->
+
+      <div class="step-card">
+        <span class="step-label">Passo 1</span>
+        <h3>Abra sua conta na Tickmill</h3>
+        <p>Prepare sua conta para acompanhar os exercícios práticos da Aula 2.</p>
         <div class="cta-stack" style="margin-top:16px;">
-          <a id="finalTickmillCta"
+          <a id="step1TickmillCta"
              href="https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB17745929&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F"
              target="_blank"
              rel="noopener noreferrer"
              class="btn btn-primary"
              data-analytics-event="cta_click"
              data-analytics-cta="tickmill_open_account"
-             data-analytics-location="final_aula_2"
-             data-analytics-destination="tickmill">
-            Abrir conta na Tickmill
+             data-analytics-location="prep_step_1"
+             data-analytics-destination="tickmill"
+             data-lead-log-event="cta_tickmill_click"
+             data-lead-log-label="Clicou em abrir conta na Tickmill">
+            Abrir minha conta na Tickmill
           </a>
-          <a id="finalWhatsappCta"
+        </div>
+      </div>
+
+      <div class="step-card">
+        <span class="step-label">Passo 2</span>
+        <h3>Confirme sua preparação</h3>
+        <p>Já abriu sua conta? Fale com nossa equipe pelo WhatsApp para confirmar seu cadastro e seguir para a Aula 2 no Luigi.</p>
+        <div class="cta-stack" style="margin-top:16px;">
+          <a id="step2WhatsappCta"
              href="https://wa.me/5531985310062?text=J%C3%A1%20abri%20minha%20conta%20na%20tickmill%2C%20o%20que%20devo%20fazer%3F"
              target="_blank"
              rel="noopener noreferrer"
-             aria-label="Já abri a conta no WhatsApp"
-             class="btn btn-secondary"
-             style="gap:10px;"
+             aria-label="Já tenho conta. Falar no WhatsApp"
+             class="btn btn-secondary btn-wa"
              data-analytics-event="cta_click"
              data-analytics-cta="whatsapp_conta_aberta"
-             data-analytics-location="final_aula_2"
-             data-analytics-destination="whatsapp">
+             data-analytics-location="prep_step_2"
+             data-analytics-destination="whatsapp"
+             data-lead-log-event="cta_account_opened_whatsapp"
+             data-lead-log-label="Clicou em Já abri a conta (WhatsApp)">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
             </svg>
-            Já abri a conta
+            Já tenho conta · Falar no WhatsApp
           </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUMO DA JORNADA -->
+  <section class="section" style="border-bottom:1px solid #0f172a;background:#000;">
+    <div class="section-inner">
+      <span class="eyebrow">Sua jornada continua</span>
+      <h2 style="margin:8px 0 0;font-size:clamp(1.25rem,4vw,1.75rem);font-weight:800;color:#fff;">Do primeiro acesso à prática no Luigi</h2>
+      <div class="journey-grid">
+        <div class="journey-item">
+          <strong>Aula 1</strong>
+          <span>Liberada nesta página · Fundamentos</span>
+        </div>
+        <div class="journey-item">
+          <strong>Aula 2</strong>
+          <span>No Luigi · Prática operacional após conta na Tickmill</span>
+        </div>
+        <div class="journey-item">
+          <strong>Aula 3</strong>
+          <span>No Luigi · Gestão de risco e disciplina</span>
         </div>
       </div>
     </div>
@@ -466,8 +488,8 @@
   <footer class="section" style="background:#000;border-top:1px solid #0f172a;color:#94a3b8;font-size:12px;">
     <div class="section-inner section-inner-wide" style="text-align:center;line-height:1.6;">
       <div>
-        <p style="margin:0;font-weight:700;color:#cbd5e1;letter-spacing:0.04em;">CT INVEST • APRENDA FOREX</p>
-        <p style="margin:4px 0 0;">Belo Horizonte - MG • Atendimento Direto: (31) 98531-0062</p>
+        <p style="margin:0;font-weight:700;color:#cbd5e1;letter-spacing:0.04em;">CT INVEST · APRENDA FOREX</p>
+        <p style="margin:4px 0 0;">Belo Horizonte - MG · Atendimento Direto: (31) 98531-0062</p>
       </div>
 
       <div style="margin-top:16px;padding:16px;border-radius:12px;background:#020617;border:1px solid #0f172a;font-size:11px;color:#94a3b8;text-align:left;">
@@ -494,25 +516,23 @@
       var waUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(waMessage);
       var videoId = cfg.youtubeAula1Id || 'VIDEO_ID_AULA_1';
 
-      [
-        'headerTickmillLogo',
-        'headerTickmillCta',
-        'heroTickmillCta',
-        'aula1TickmillCta',
-        'finalTickmillCta'
-      ].forEach(function (id) {
+      ['headerTickmillLogo', 'step1TickmillCta'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.setAttribute('href', tickmillUrl);
       });
 
-      ['aula1WhatsappCta', 'finalWhatsappCta'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.setAttribute('href', waUrl);
-      });
+      var waEl = document.getElementById('step2WhatsappCta');
+      if (waEl) waEl.setAttribute('href', waUrl);
 
-      var frame = document.getElementById('aula1YoutubeFrame');
+      var frame = document.getElementById('yt-aula-1');
       if (frame) {
-        frame.setAttribute('src', 'https://www.youtube.com/embed/' + encodeURIComponent(videoId));
+        var origin = '';
+        try { origin = encodeURIComponent(window.location.origin || ''); } catch (e) {}
+        frame.setAttribute(
+          'src',
+          'https://www.youtube.com/embed/' + encodeURIComponent(videoId) +
+            '?enablejsapi=1' + (origin ? ('&origin=' + origin) : '')
+        );
       }
     })();
   </script>
