@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecionando... | CT Invest</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <script src="/assets/js/supabase-config.js"></script>
+  <script src="/assets/js/short-link-redirect.js"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #020617;
+      color: #e2e8f0;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    .wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      max-width: 22rem;
+      width: 100%;
+      padding: 28px 20px;
+      border-radius: 16px;
+      border: 1px solid #1e293b;
+      background: #0f172a;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #38bdf8;
+      margin: 0 auto 14px;
+      animation: pulse 1s ease-in-out infinite;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    p {
+      margin: 10px 0 0;
+      font-size: 0.875rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="dot" aria-hidden="true"></div>
+      <h1>Redirecionando...</h1>
+      <p>Aguarde um instante enquanto preparamos seu acesso.</p>
+    </div>
+  </div>
+</body>
+</html>
