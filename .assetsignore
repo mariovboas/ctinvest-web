@@ -1,0 +1,12 @@
+.git
+.wrangler
+.cursor
+node_modules
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+worker.js
+package.json
+package-lock.json
+**/.DS_Store
+**/Thumbs.db
