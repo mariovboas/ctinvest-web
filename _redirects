@@ -1,1 +1,2 @@
-/r/*  /r/index.html  200
+# Destino fora de /r/ para evitar loop infinito (Cloudflare rejeita /r/* → /r/index.html)
+/r/*  /shortlink/index.html  200
