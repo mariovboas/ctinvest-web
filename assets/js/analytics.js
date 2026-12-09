@@ -58,16 +58,57 @@
       return found ? utm : null;
     }
 
+    function pickUtmObject(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      var utm = {};
+      var found = false;
+      UTM_KEYS.forEach(function (key) {
+        if (raw[key]) {
+          utm[key] = raw[key];
+          found = true;
+        }
+      });
+      return found ? utm : null;
+    }
+
     function loadStoredUtms() {
       return safe(function () {
-        var raw = sessionStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
+        var sessionRaw = sessionStorage.getItem(STORAGE_KEY);
+        if (sessionRaw) {
+          var fromSession = pickUtmObject(JSON.parse(sessionRaw));
+          if (fromSession) return fromSession;
+        }
+        var localRaw = localStorage.getItem(STORAGE_KEY);
+        if (localRaw) {
+          var fromLocal = pickUtmObject(JSON.parse(localRaw));
+          if (fromLocal) return fromLocal;
+        }
+        var lastTouch = localStorage.getItem('ctinvest_last_touch_attribution');
+        if (lastTouch) {
+          var fromLast = pickUtmObject(JSON.parse(lastTouch));
+          if (fromLast) return fromLast;
+        }
+        var firstTouch = localStorage.getItem('ctinvest_first_touch_attribution');
+        if (firstTouch) {
+          var fromFirst = pickUtmObject(JSON.parse(firstTouch));
+          if (fromFirst) return fromFirst;
+        }
+        return {};
       }) || {};
     }
 
     function storeUtms(utm) {
       safe(function () {
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(utm));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(utm));
+        localStorage.setItem('ctinvest_last_touch_attribution', JSON.stringify(Object.assign({
+          captured_at: new Date().toISOString()
+        }, utm)));
+        if (!localStorage.getItem('ctinvest_first_touch_attribution')) {
+          localStorage.setItem('ctinvest_first_touch_attribution', JSON.stringify(Object.assign({
+            captured_at: new Date().toISOString()
+          }, utm)));
+        }
       });
     }
 
@@ -182,6 +223,106 @@
       }) || {};
     }
 
+    function isValidReturnParam(value) {
+      var v = String(value || '').trim();
+      if (!v) return false;
+      if (v.length < 8 || v.length > 80) return false;
+      if (/\s/.test(v)) return false;
+      return true;
+    }
+
+    function detectSourcePage() {
+      return safe(function () {
+        var marker = document.querySelector('[data-lead-gate]');
+        if (marker) {
+          var fromMarker = (marker.getAttribute('data-lead-gate') || '').trim();
+          if (fromMarker) return fromMarker;
+        }
+        var path = String(window.location.pathname || '');
+        if (path.indexOf('aprenda-forex') !== -1) return 'aprenda-forex';
+        if (path.indexOf('copy-b3') !== -1) return 'copy-b3';
+        return '';
+      }) || '';
+    }
+
+    function unlockSourcePage(sourcePage) {
+      if (!sourcePage) return;
+      safe(function () {
+        localStorage.setItem('ctinvest_lead_unlocked_' + sourcePage, 'true');
+        sessionStorage.setItem('ctinvest_lead_unlocked_' + sourcePage, 'true');
+        localStorage.setItem('ctinvest_lead_gate_unlocked_' + sourcePage, '1');
+        sessionStorage.setItem('ctinvest_lead_gate_unlocked_' + sourcePage, '1');
+      });
+    }
+
+    function cleanLidVidFromUrl() {
+      safe(function () {
+        var url = new URL(window.location.href);
+        if (!url.searchParams.has('lid') && !url.searchParams.has('vid')) return;
+        url.searchParams.delete('lid');
+        url.searchParams.delete('vid');
+        var clean = url.pathname + (url.search || '') + (url.hash || '');
+        window.history.replaceState({}, document.title, clean);
+      });
+    }
+
+    /**
+     * Retorno via WhatsApp (?lid=&vid=): libera gate, reatacha lead/visitor e limpa a URL.
+     * Deve rodar antes de page_view / getVisitorId criar IDs novos.
+     */
+    function applyReturnUnlockFromUrl() {
+      return safe(function () {
+        var params = new URLSearchParams(window.location.search || '');
+        var lid = String(params.get('lid') || '').trim();
+        var vid = String(params.get('vid') || '').trim();
+        var hasLid = isValidReturnParam(lid);
+        var hasVid = isValidReturnParam(vid);
+        if (!hasLid && !hasVid) return false;
+
+        var sourcePage = detectSourcePage();
+        if (sourcePage) unlockSourcePage(sourcePage);
+
+        if (hasVid) {
+          localStorage.setItem(VISITOR_KEY, vid);
+        }
+
+        if (hasLid || hasVid) {
+          var profile = getLeadProfile();
+          if (hasLid) {
+            profile.id = lid;
+            profile.lead_id = lid;
+          }
+          if (hasVid) {
+            profile.visitor_id = vid;
+          }
+          localStorage.setItem(LEAD_PROFILE_KEY, JSON.stringify(profile));
+        }
+
+        var dedupeKey = 'ctinvest_lead_return_unlocked_' +
+          (hasLid ? lid : '') + '_' +
+          (hasVid ? vid : '') + '_' +
+          (window.location.pathname || '/');
+        var alreadyLogged = sessionStorage.getItem(dedupeKey) === '1';
+        if (!alreadyLogged) {
+          sessionStorage.setItem(dedupeKey, '1');
+          sendSiteLeadLog({
+            event_type: 'lead_return_unlocked',
+            action_label: 'Retornou com lid/vid e liberou o acesso',
+            metadata: {
+              source_page: sourcePage || null,
+              from_lid: hasLid,
+              from_vid: hasVid
+            }
+          });
+        }
+
+        cleanLidVidFromUrl();
+        return true;
+      }) || false;
+    }
+
+    window.ctInvestApplyReturnUnlock = applyReturnUnlockFromUrl;
+
     function lesson1CompletedKey(visitorId) {
       return 'ctinvest_lesson_1_completed_' + visitorId;
     }
@@ -219,8 +360,8 @@
           event_type: eventType,
           page_path: window.location.pathname || '/',
           action_label: actionLabel,
-          visitor_id: visitorId,
-          lead_id: profile.lead_id || null,
+          visitor_id: visitorId || profile.visitor_id || null,
+          lead_id: profile.lead_id || profile.id || null,
           lead_name: profile.lead_name || profile.full_name || null,
           lead_email: profile.lead_email || profile.email || null
         };
@@ -596,8 +737,12 @@
       }
     }
 
+    // Aplica ?lid/?vid o mais cedo possivel (antes do gate e do page_view)
+    applyReturnUnlockFromUrl();
+
     onReady(function () {
       safe(function () {
+        applyReturnUnlockFromUrl();
         getVisitorId();
         appendVisitorIdToAppLinks();
         maybeLogPageView();

@@ -441,12 +441,97 @@
     });
   }
 
+  function isValidReturnParam(value) {
+    var v = String(value || '').trim();
+    if (!v) return false;
+    if (v.length < 8 || v.length > 80) return false;
+    if (/\s/.test(v)) return false;
+    return true;
+  }
+
+  function cleanLidVidFromUrl() {
+    safe(function () {
+      var url = new URL(window.location.href);
+      if (!url.searchParams.has('lid') && !url.searchParams.has('vid')) return;
+      url.searchParams.delete('lid');
+      url.searchParams.delete('vid');
+      var clean = url.pathname + (url.search || '') + (url.hash || '');
+      window.history.replaceState({}, document.title, clean);
+    });
+  }
+
+  /**
+   * Retorno via WhatsApp (?lid=&vid=): libera o gate sem novo cadastro.
+   * Preferencialmente usa window.ctInvestApplyReturnUnlock do analytics.js.
+   */
+  function applyReturnUnlockFromUrl(sourcePage) {
+    if (typeof window.ctInvestApplyReturnUnlock === 'function') {
+      safe(function () {
+        window.ctInvestApplyReturnUnlock();
+      });
+      return isUnlocked(sourcePage);
+    }
+
+    return !!safe(function () {
+      var params = new URLSearchParams(window.location.search || '');
+      var lid = String(params.get('lid') || '').trim();
+      var vid = String(params.get('vid') || '').trim();
+      var hasLid = isValidReturnParam(lid);
+      var hasVid = isValidReturnParam(vid);
+      if (!hasLid && !hasVid) return false;
+
+      if (sourcePage) markUnlocked(sourcePage);
+
+      if (hasVid) {
+        localStorage.setItem(VISITOR_KEY, vid);
+      }
+
+      var profile = {};
+      try {
+        profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}') || {};
+      } catch (e) {
+        profile = {};
+      }
+      if (hasLid) {
+        profile.id = lid;
+        profile.lead_id = lid;
+      }
+      if (hasVid) profile.visitor_id = vid;
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+
+      var dedupeKey = 'ctinvest_lead_return_unlocked_' +
+        (hasLid ? lid : '') + '_' +
+        (hasVid ? vid : '') + '_' +
+        (window.location.pathname || '/');
+      if (sessionStorage.getItem(dedupeKey) !== '1') {
+        sessionStorage.setItem(dedupeKey, '1');
+        if (typeof window.sendSiteLeadLog === 'function') {
+          window.sendSiteLeadLog({
+            event_type: 'lead_return_unlocked',
+            action_label: 'Retornou com lid/vid e liberou o acesso',
+            metadata: {
+              source_page: sourcePage || null,
+              from_lid: hasLid,
+              from_vid: hasVid
+            }
+          });
+        }
+      }
+
+      cleanLidVidFromUrl();
+      return true;
+    });
+  }
+
   function init() {
     var marker = document.querySelector('[data-lead-gate]');
     if (!marker) return;
 
     var sourcePage = (marker.getAttribute('data-lead-gate') || '').trim();
     if (!sourcePage) return;
+
+    // Antes de bloquear: se veio ?lid/?vid, libera e nao mostra o modal
+    applyReturnUnlockFromUrl(sourcePage);
     if (isUnlocked(sourcePage)) return;
 
     renderGate(sourcePage);
