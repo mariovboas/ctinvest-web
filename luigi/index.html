@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luigi | Conta gratuita de 7 dias | CTinvest</title>
+  <meta name="description" content="Crie sua conta gratuita de 7 dias no Luigi, o copiloto de performance da CTinvest. Inteligência, contexto de mercado e disciplina operacional em um só lugar.">
+  <link rel="canonical" href="https://ctinvest.com.br/luigi/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              950: '#05070b',
+              900: '#0a0d14',
+              850: '#0f1420',
+              800: '#141b2a',
+              700: '#1e293b',
+              accent: '#10b981',
+              cyan: '#06b6d4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      overflow-x: hidden;
+    }
+    body {
+      background-color: #05070b;
+      color: #f1f5f9;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .ambient-glow {
+      position: absolute;
+      width: 720px;
+      height: 720px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.03) 42%, rgba(5, 7, 11, 0) 74%);
+      top: -240px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .card-tech {
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .card-tech:hover {
+      transform: translateY(-2px);
+      border-color: rgba(51, 65, 85, 0.95);
+      background-color: rgba(15, 20, 32, 0.88);
+    }
+  </style>
+
+  <!-- Meta Pixel Code (mario_cnpi) -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '825253675478509');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { content_name: 'luigi_lp' });
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=825253675478509&ev=PageView&noscript=1"
+  /></noscript>
+</head>
+<body class="min-h-screen relative flex flex-col selection:bg-emerald-500 selection:text-slate-950">
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="relative z-20 border-b border-slate-800/70 bg-brand-950/80 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
+      <a href="../" class="flex items-center gap-3 min-w-0 group">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500/20 to-slate-900 flex items-center justify-center border border-emerald-500/30 group-hover:border-emerald-400/70 transition-colors">
+          <span class="font-bold text-white text-lg tracking-tighter font-mono">CT</span>
+        </div>
+        <div class="min-w-0">
+          <span class="text-lg font-extrabold tracking-tight text-white block leading-none">CTinvest</span>
+          <span class="text-[10px] tracking-widest uppercase text-slate-400 font-mono block mt-1">Luigi AI</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a data-luigi-login
+           href="https://app.ctinvest.com.br/login"
+           data-analytics-event="cta_click"
+           data-analytics-cta="luigi_login"
+           data-analytics-location="header"
+           data-analytics-destination="luigi"
+           class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-200 hover:text-white hover:border-slate-500 text-xs font-semibold tracking-wide transition-all">
+          Já tenho conta
+        </a>
+        <a data-luigi-signup
+           href="https://app.ctinvest.com.br/cadastro"
+           data-analytics-event="cta_click"
+           data-analytics-cta="luigi_signup"
+           data-analytics-location="header"
+           data-analytics-destination="luigi_cadastro"
+           class="inline-flex items-center px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold tracking-wide transition-all shadow-lg shadow-emerald-900/30">
+          Criar conta grátis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1">
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 pt-12 sm:pt-16 pb-16">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] font-mono text-slate-300 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Conta gratuita por 7 dias
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+          O copiloto de performance para operar com método, contexto e disciplina.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
+          O Luigi reúne leitura de cenário, radar de mercado e apoio à decisão em um único ambiente. Crie sua conta gratuita e teste a plataforma por 7 dias, direto no app.
+        </p>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+          <a data-luigi-signup
+             href="https://app.ctinvest.com.br/cadastro"
+             data-analytics-event="cta_click"
+             data-analytics-cta="luigi_signup"
+             data-analytics-location="hero"
+             data-analytics-destination="luigi_cadastro"
+             class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm tracking-wide transition-all shadow-lg shadow-emerald-900/30">
+            Criar conta gratuita de 7 dias
+          </a>
+          <a data-luigi-login
+             href="https://app.ctinvest.com.br/login"
+             data-analytics-event="cta_click"
+             data-analytics-cta="luigi_login"
+             data-analytics-location="hero"
+             data-analytics-destination="luigi"
+             class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-slate-700 hover:border-slate-500 text-slate-200 hover:text-white font-semibold text-sm tracking-wide transition-all">
+            Entrar no Luigi
+          </a>
+        </div>
+        <p class="text-xs text-slate-500 font-mono">
+          Sem formulário nesta página. O cadastro acontece no ambiente seguro do Luigi.
+        </p>
+      </div>
+    </section>
+
+    <section class="border-y border-slate-800/70 bg-slate-950/40">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-16">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2">O que você encontra</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Inteligência, contexto e rotina operacional no mesmo workspace.
+          </h2>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <article class="card-tech rounded-2xl bg-slate-900/35 border border-slate-800/80 p-6">
+            <p class="text-xs font-mono text-emerald-400 font-semibold mb-3">01. Copiloto com IA</p>
+            <h3 class="text-lg font-bold text-white mb-2">Leitura de cenário e revisão operacional</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Use o Luigi para organizar o contexto do dia, revisar decisões e reduzir a hesitação na hora de operar.
+            </p>
+          </article>
+          <article class="card-tech rounded-2xl bg-slate-900/35 border border-slate-800/80 p-6">
+            <p class="text-xs font-mono text-cyan-400 font-semibold mb-3">02. Radar de mercado</p>
+            <h3 class="text-lg font-bold text-white mb-2">Notícias e calendário econômico</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Acompanhe o que move o mercado e prepare o pregão com informação atualizada, sem pular de tela em tela.
+            </p>
+          </article>
+          <article class="card-tech rounded-2xl bg-slate-900/35 border border-slate-800/80 p-6">
+            <p class="text-xs font-mono text-emerald-400 font-semibold mb-3">03. B3 e Forex</p>
+            <h3 class="text-lg font-bold text-white mb-2">Copy Trade e sinais com parâmetros de risco</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Acesse os módulos de Copy Trade na B3 e sinais em Forex e Ouro com regras de risco definidas.
+            </p>
+          </article>
+          <article class="card-tech rounded-2xl bg-slate-900/35 border border-slate-800/80 p-6">
+            <p class="text-xs font-mono text-cyan-400 font-semibold mb-3">04. Trilha educacional</p>
+            <h3 class="text-lg font-bold text-white mb-2">Aprendizado dentro da plataforma</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Siga a trilha educacional do Luigi no mesmo ambiente em que você acompanha o mercado e revisa a operação.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-16">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2">Como começar</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Três passos para testar o Luigi por 7 dias.
+        </h2>
+      </div>
+      <ol class="grid md:grid-cols-3 gap-5">
+        <li class="rounded-2xl bg-slate-900/30 border border-slate-800/80 p-6">
+          <span class="inline-flex w-9 h-9 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono font-bold text-sm mb-4">1</span>
+          <h3 class="text-base font-bold text-white mb-2">Crie sua conta</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Clique no botão e conclua o cadastro em app.ctinvest.com.br/cadastro.</p>
+        </li>
+        <li class="rounded-2xl bg-slate-900/30 border border-slate-800/80 p-6">
+          <span class="inline-flex w-9 h-9 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono font-bold text-sm mb-4">2</span>
+          <h3 class="text-base font-bold text-white mb-2">Confirme o e-mail</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Abra a mensagem de confirmação para ativar o acesso ao workspace.</p>
+        </li>
+        <li class="rounded-2xl bg-slate-900/30 border border-slate-800/80 p-6">
+          <span class="inline-flex w-9 h-9 items-center justify-center rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono font-bold text-sm mb-4">3</span>
+          <h3 class="text-base font-bold text-white mb-2">Use por 7 dias</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Explore a plataforma no período gratuito e decida se o Luigi entra na sua rotina.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="border-y border-slate-800/70 bg-slate-950/40">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-16 grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-4 flex justify-center md:justify-start">
+          <div class="w-28 h-28 rounded-full overflow-hidden border-2 border-emerald-500/40">
+            <img src="../assets/mario.jpg" alt="Mário, Analista CNPI" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="md:col-span-8">
+          <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">Supervisão técnica</p>
+          <h2 class="text-2xl font-extrabold text-white tracking-tight mb-3">Mário | Analista CNPI</h2>
+          <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
+            O Luigi é a esteira tecnológica da CTinvest. A governança de risco e os parâmetros operacionais seguem a supervisão de analista credenciado, com foco em método e disciplina.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 py-14 sm:py-16">
+      <div class="max-w-2xl mb-8">
+        <p class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2">Perguntas frequentes</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Antes de criar a conta</h2>
+      </div>
+      <div class="space-y-4">
+        <details class="rounded-2xl bg-slate-900/30 border border-slate-800/80 p-5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">O cadastro é feito nesta página?</summary>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">Não. Esta página só apresenta o Luigi. O cadastro acontece em app.ctinvest.com.br/cadastro.</p>
+        </details>
+        <details class="rounded-2xl bg-slate-900/30 border border-slate-800/80 p-5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">Quanto tempo dura o acesso gratuito?</summary>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">A conta gratuita libera o teste por 7 dias. Depois desse período, você decide se continua no Luigi.</p>
+        </details>
+        <details class="rounded-2xl bg-slate-900/30 border border-slate-800/80 p-5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">Já tenho conta. Por onde entro?</summary>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">Use o acesso de login em app.ctinvest.com.br/login.</p>
+        </details>
+        <details class="rounded-2xl bg-slate-900/30 border border-slate-800/80 p-5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">Preciso de suporte no cadastro?</summary>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">Fale com a equipe no WhatsApp (31) 98531-0062.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5 sm:px-6 pb-16">
+      <div class="rounded-3xl bg-slate-900/45 border border-slate-800/80 p-8 sm:p-10 text-center">
+        <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-3">Comece agora</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-4">
+          Crie sua conta gratuita de 7 dias no Luigi.
+        </h2>
+        <p class="text-sm text-slate-300 leading-relaxed max-w-xl mx-auto mb-6">
+          O cadastro leva poucos minutos. Depois da confirmação do e-mail, o workspace fica disponível para o período de teste.
+        </p>
+        <a data-luigi-signup
+           href="https://app.ctinvest.com.br/cadastro"
+           data-analytics-event="cta_click"
+           data-analytics-cta="luigi_signup"
+           data-analytics-location="final"
+           data-analytics-destination="luigi_cadastro"
+           class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm tracking-wide transition-all shadow-lg shadow-emerald-900/30">
+          Criar conta gratuita de 7 dias
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-800/50 py-10 px-5 sm:px-6 bg-slate-950/70">
+    <div class="max-w-6xl mx-auto space-y-5 text-xs text-slate-500">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <p class="font-mono text-slate-400">© 2026 CTinvest. Soluções em Tecnologia Financeira.</p>
+          <p class="text-[11px] mt-1 text-slate-600">Rentabilidade passada não representa garantia futura. O Luigi tem natureza tecnológica e de apoio à decisão.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="https://wa.me/5531985310062?text=Ola%2C%20preciso%20de%20suporte%20no%20Luigi"
+             target="_blank"
+             rel="noopener noreferrer"
+             data-analytics-event="cta_click"
+             data-analytics-cta="whatsapp_support"
+             data-analytics-location="footer"
+             data-analytics-destination="whatsapp"
+             class="hover:text-emerald-400 transition-colors font-mono">WhatsApp: (31) 98531-0062</a>
+          <a href="https://ctinvest.com.br/privacidade/"
+             class="hover:text-emerald-400 transition-colors">Política de Privacidade e Termos de Uso</a>
+        </div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-500 leading-relaxed">
+        <p class="font-semibold text-slate-400 mb-1">AVISO DE RISCO</p>
+        <p>
+          Operações em renda variável e day trade, incluindo mercados da B3, Forex e Ouro, envolvem alto risco de perda patrimonial, inclusive perda total do capital. Os conteúdos e ferramentas do Luigi não constituem recomendação personalizada de investimento, oferta pública nem garantia de resultados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/supabase-config.js"></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script>
+    (function () {
+      'use strict';
+      var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
+      function safe(fn) {
+        try { return fn(); } catch (e) { return undefined; }
+      }
+
+      function pickUtm(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        var utm = {};
+        var found = false;
+        UTM_KEYS.forEach(function (key) {
+          if (raw[key]) {
+            utm[key] = String(raw[key]);
+            found = true;
+          }
+        });
+        return found ? utm : null;
+      }
+
+      function readUtmsFromUrl() {
+        var params = new URLSearchParams(window.location.search || '');
+        var utm = {};
+        var found = false;
+        UTM_KEYS.forEach(function (key) {
+          var value = params.get(key);
+          if (value) {
+            utm[key] = value;
+            found = true;
+          }
+        });
+        return found ? utm : null;
+      }
+
+      function readStoredUtms() {
+        return safe(function () {
+          var last = pickUtm(JSON.parse(localStorage.getItem('ctinvest_last_touch_attribution') || 'null'));
+          if (last) return last;
+          var sessionUtm = pickUtm(JSON.parse(sessionStorage.getItem('ctinvest_utm') || 'null'));
+          if (sessionUtm) return sessionUtm;
+          var localUtm = pickUtm(JSON.parse(localStorage.getItem('ctinvest_utm') || 'null'));
+          if (localUtm) return localUtm;
+          return pickUtm(JSON.parse(localStorage.getItem('ctinvest_first_touch_attribution') || 'null'));
+        }) || null;
+      }
+
+      function resolveUtms() {
+        return readUtmsFromUrl() || readStoredUtms() || {};
+      }
+
+      function withUtms(baseHref, currentHref) {
+        var url;
+        try {
+          url = new URL(baseHref, window.location.origin);
+        } catch (e) {
+          return baseHref;
+        }
+        try {
+          var current = new URL(currentHref || baseHref, window.location.origin);
+          current.searchParams.forEach(function (value, key) {
+            if (UTM_KEYS.indexOf(key) === -1 && !url.searchParams.has(key)) {
+              url.searchParams.set(key, value);
+            }
+          });
+        } catch (e) {}
+        var utm = resolveUtms();
+        UTM_KEYS.forEach(function (key) {
+          if (utm[key]) url.searchParams.set(key, utm[key]);
+        });
+        return url.toString();
+      }
+
+      function applyUtms() {
+        document.querySelectorAll('[data-luigi-signup], [data-luigi-login]').forEach(function (el) {
+          var href = el.getAttribute('href') || '';
+          var base = el.getAttribute('data-luigi-base') || href.split('?')[0];
+          if (!el.getAttribute('data-luigi-base')) {
+            el.setAttribute('data-luigi-base', base);
+          }
+          el.setAttribute('href', withUtms(base, href));
+        });
+      }
+
+      applyUtms();
+      document.addEventListener('DOMContentLoaded', applyUtms);
+      document.addEventListener('click', function (event) {
+        var el = event.target && event.target.closest
+          ? event.target.closest('[data-luigi-signup], [data-luigi-login]')
+          : null;
+        if (el) applyUtms();
+      }, true);
+    })();
+  </script>
+</body>
+</html>

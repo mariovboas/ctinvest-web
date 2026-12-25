@@ -1,0 +1,24 @@
+---
+description: Escopo exclusivo do ctinvest-web — nao alterar outros repositorios
+alwaysApply: true
+---
+
+# Escopo: somente ctinvest-web
+
+Este agente trabalha **apenas** no repositorio `ctinvest-web` (site estatico / Cloudflare).
+
+## Obrigatorio
+
+- Alterar, criar ou apagar arquivos **somente** dentro do workspace `ctinvest-web`
+- Se o pedido for de outro sistema (ex.: app Luigi, admin, Auto Reply Instagram, backend Supabase Edge), **nao editar** esses projetos
+- Em vez disso: explicar que esta fora do escopo e entregar um **prompt pronto** para colar no chat/projeto correto
+
+## Proibido
+
+- Editar `D:\Desenv\luigi` ou qualquer sibling (`luigi-*`, apps internos, etc.)
+- "Aproveitar" e corrigir bugs de outros repos a partir deste workspace
+- Commit/push em repositorios que nao sejam `ctinvest-web`
+
+## Excecao
+
+Somente se o usuario pedir **explicitamente** neste chat para alterar outro caminho/repo.
