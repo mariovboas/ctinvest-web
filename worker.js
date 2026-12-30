@@ -21,6 +21,13 @@ const FALLBACK = {
     utm_medium: 'auto_reply',
     utm_campaign: 'post_copy_b3',
     utm_content: 'copy'
+  },
+  global: {
+    destination_path: '/luigi/',
+    utm_source: 'instagram',
+    utm_medium: 'auto_reply',
+    utm_campaign: 'post_global',
+    utm_content: 'global'
   }
 };
 
